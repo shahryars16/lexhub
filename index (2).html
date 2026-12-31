@@ -1,0 +1,3182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEXHUB — LLB Class Portal | LLB 1st Semester, STMU</title>
+<meta name="description" content="LEXHUB — One Class. One Platform. Better Learning. Class portal for LLB 1st Semester, STMU.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B2545;--navy2:#13315C;--navy3:#1E4A7A;--navy4:#2E5A88;
+  --ink:#111C2E;--muted:#5E6E85;--line:#E1E7F0;--line2:#EDF1F7;
+  --bg:#F4F6FA;--white:#fff;--gold:#B08415;--goldbg:#FBF3DA;
+  --ok:#187A56;--okbg:#E5F4ED;--warn:#9E5D0E;--warnbg:#FDF0DC;
+  --danger:#A03243;--dangerbg:#FBEAEC;--info:#1E4A7A;--infobg:#EAF1F9;
+  --purple:#63458F;--purplebg:#F1ECF9;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.07);
+  --shadow-lg:0 12px 40px rgba(11,37,69,.20);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:14px;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.25;color:var(--navy);letter-spacing:-.01em}
+h1{font-size:27px}h2{font-size:21px}h3{font-size:17px}h4{font-size:15.5px}
+p{line-height:1.6}
+a{color:var(--navy3);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;font-size:15px;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink);width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;background:var(--white);outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--navy4);box-shadow:0 0 0 4px rgba(46,90,136,.12)}
+textarea{resize:vertical;min-height:96px;line-height:1.55}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}
+.hide{display:none !important}
+.mono{font-family:var(--mono);font-size:13px}
+.help{font-size:13px;color:var(--muted);line-height:1.5}
+.urdu{font-size:13px;color:var(--muted);font-style:normal}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:11px;font-size:15px;font-weight:700;transition:.15s;white-space:nowrap}
+.btn svg{width:17px;height:17px;flex:0 0 auto}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy2);transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,37,69,.22)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-ghost{border:1.5px solid var(--line);background:#fff;color:var(--navy)}
+.btn-ghost:hover{background:#F4F7FB;border-color:#C6D2E4}
+.btn-soft{background:#EDF2F9;color:var(--navy2)}
+.btn-soft:hover{background:#E2EAF5}
+.btn-ok{background:var(--okbg);color:var(--ok);border:1.5px solid #BFE0D2}
+.btn-ok:hover{background:#D8EEE3}
+.btn-danger{background:var(--dangerbg);color:var(--danger);border:1.5px solid #F0CBD2}
+.btn-danger:hover{background:#F6DADE}
+.btn-sm{min-height:36px;padding:7px 12px;font-size:13.5px;border-radius:9px}
+.btn-sm svg{width:15px;height:15px}
+.btn-block{width:100%}
+.btn-lg{min-height:52px;font-size:16px;padding:14px 22px}
+
+/* ---------- login ---------- */
+#login{min-height:100vh;display:grid;grid-template-columns:1fr .9fr}
+.login-brand{background:radial-gradient(1100px 480px at 8% -10%,#1E4A7A 0%,transparent 62%),linear-gradient(160deg,#0B2545,#102C52 45%,#0B2545);color:#fff;padding:52px 50px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login-brand:after{content:"";position:absolute;right:-90px;bottom:-130px;width:420px;height:420px;border:1px solid rgba(255,255,255,.10);border-radius:50%}
+.login-brand:before{content:"";position:absolute;right:-30px;bottom:-70px;width:280px;height:280px;border:1px solid rgba(176,132,21,.35);border-radius:50%}
+.brandmark{display:flex;align-items:center;gap:13px;position:relative;z-index:2}
+.glyph{width:48px;height:48px;border-radius:13px;background:linear-gradient(145deg,#C9A227,#8E6A08);display:grid;place-items:center;box-shadow:0 6px 20px rgba(176,132,21,.35);flex:0 0 auto}
+.glyph svg{width:27px;height:27px}
+.brandmark b{font-family:var(--serif);font-size:25px;letter-spacing:.14em;color:#fff;display:block;line-height:1.1}
+.brandmark span{display:block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#9FB6D2;margin-top:3px}
+.login-hero{position:relative;z-index:2}
+.login-hero h1{color:#fff;font-size:38px;line-height:1.15;margin:34px 0 14px;max-width:15ch}
+.login-hero p{color:#B9CBE0;max-width:46ch;font-size:16px}
+.login-feats{display:grid;gap:13px;margin-top:28px;max-width:440px;position:relative;z-index:2}
+.login-feats div{display:flex;gap:11px;align-items:flex-start;color:#D6E3F1;font-size:15px}
+.login-feats svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px;color:#E8C55B}
+.login-foot{font-size:12px;color:#7E97B4;position:relative;z-index:2}
+.login-panel{background:#fff;padding:44px 46px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.step{display:none}
+.step.on{display:block}
+.login-panel h2{font-size:26px;margin-bottom:6px}
+.login-panel .sub{color:var(--muted);font-size:15px;margin-bottom:18px}
+.roster-search{position:relative;margin-bottom:12px}
+.roster-search input{padding-left:40px;background:#F8FAFD}
+.roster-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.roster{max-height:min(44vh,360px);overflow:auto;border:1.5px solid var(--line);border-radius:12px;background:#FBFCFE}
+.roster-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line2);cursor:pointer;transition:.12s}
+.roster-item:last-child{border-bottom:0}
+.roster-item:hover{background:#F0F5FB}
+.roster-item .nm{font-size:15px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roster-item .rl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#EEF2F8;padding:3px 8px;border-radius:20px;font-weight:700}
+.roster-item .rl.admin{background:var(--goldbg);color:var(--gold)}
+.roster-item .rl.cr{background:var(--infobg);color:var(--info)}
+.roster-item .rl.teacher{background:var(--purplebg);color:var(--purple)}
+.roster-item .go{color:#B7C4D6}
+.login-card{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:#FBFCFE;margin-bottom:14px}
+.who{display:flex;align-items:center;gap:12px}
+.who .nm{font-size:16px;font-weight:700;color:var(--navy);line-height:1.2}
+.who .rl{font-size:12px;color:var(--muted)}
+.field{margin-bottom:14px}
+.err{background:var(--dangerbg);color:var(--danger);border:1.5px solid #F0CBD2;border-radius:10px;padding:10px 13px;font-size:14px;margin-bottom:12px;display:flex;gap:8px;align-items:flex-start}
+.err svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px}
+.okmsg{background:var(--okbg);color:var(--ok);border:1.5px solid #BFE0D2;border-radius:10px;padding:10px 13px;font-size:14px;margin-bottom:12px}
+
+/* ---------- shell ---------- */
+#app{display:none;min-height:100vh}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:252px;flex:0 0 252px;background:var(--navy);color:#C7D6E8;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:40}
+.sb-head{padding:20px 18px 16px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-head .glyph{width:38px;height:38px;border-radius:11px}
+.sb-head .glyph svg{width:21px;height:21px}
+.sb-head b{font-family:var(--serif);font-size:18px;letter-spacing:.13em;color:#fff;display:block;line-height:1.1}
+.sb-head small{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8299B8}
+.sb-class{margin:14px 14px 4px;padding:11px 13px;border-radius:11px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07)}
+.sb-class b{display:block;font-size:13px;color:#fff;font-weight:600}
+.sb-class span{font-size:11.5px;color:#91A8C6}
+.nav{flex:1;overflow:auto;padding:10px 10px 18px}
+.nav a{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:11px;color:#C7D6E8;font-size:15px;font-weight:600;margin-bottom:3px;transition:.13s;cursor:pointer}
+.nav a svg{width:18px;height:18px;opacity:.85;flex:0 0 auto}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.nav a.on{background:linear-gradient(90deg,rgba(201,162,39,.22),rgba(255,255,255,.06));color:#fff;box-shadow:inset 3px 0 0 #C9A227}
+.nav a .cnt{margin-left:auto;font-size:11.5px;background:rgba(255,255,255,.16);color:#fff;padding:1px 7px;border-radius:20px;font-weight:700}
+.nav a.on .cnt{background:#C9A227;color:#251A00}
+.sb-foot{padding:13px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#728BAA;line-height:1.5}
+.sb-foot b{color:#A9BFD8}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{min-height:66px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 22px;position:sticky;top:0;z-index:30}
+.burger{display:none;width:42px;height:42px;border-radius:11px;border:1.5px solid var(--line);place-items:center;background:#fff}
+.burger svg{width:20px;height:20px}
+.tb-title{font-family:var(--serif);font-size:19px;color:var(--navy);font-weight:600}
+.tb-date{font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:14px}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.chip-user{display:flex;align-items:center;gap:10px;padding:5px 12px 5px 5px;border-radius:30px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:.15s}
+.chip-user:hover{background:#F6F9FC;border-color:#C6D2E4}
+.chip-user .nm{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.15}
+.chip-user .rl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.view{padding:24px;max-width:1180px;width:100%;margin:0 auto;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* ---------- layout blocks ---------- */
+.page-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.page-head .ttl{flex:1;min-width:240px}
+.page-head h1{font-size:26px;margin-bottom:4px}
+.page-head p{color:var(--muted);font-size:14.5px;max-width:72ch}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-h{padding:15px 18px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-h h3{font-size:16px;flex:1;min-width:140px}
+.card-b{padding:18px}
+.grid{display:grid;gap:14px}
+.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.tile{display:flex;flex-direction:column;gap:4px;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:#C6D2E4}
+.tile .k{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.tile .v{font-family:var(--serif);font-size:30px;color:var(--navy);line-height:1.1}
+.tile .s{font-size:13px;color:var(--muted)}
+.tile .ic{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#EDF2F9;color:var(--navy3)}
+.tile .ic svg{width:19px;height:19px}
+.tile.gold .ic{background:var(--goldbg);color:var(--gold)}
+.tile.warn .ic{background:var(--warnbg);color:var(--warn)}
+.tile.ok .ic{background:var(--okbg);color:var(--ok)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.02em;white-space:nowrap}
+.badge svg{width:12px;height:12px}
+.badge.grey{background:#EEF2F8;color:#546479}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.badge.danger{background:var(--dangerbg);color:var(--danger)}
+.badge.info{background:var(--infobg);color:var(--info)}
+.badge.gold{background:var(--goldbg);color:var(--gold)}
+.badge.purple{background:var(--purplebg);color:var(--purple)}
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line2)}
+.row:last-child{border-bottom:0}
+.row:hover{background:#FAFBFD}
+.row .main-c{flex:1;min-width:0}
+.row .t{font-size:15px;font-weight:600;color:var(--ink)}
+.row .m{font-size:13px;color:var(--muted);margin-top:1px}
+.row .side{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.timebox{font-family:var(--mono);font-size:13px;font-weight:700;background:#F1F5FA;color:var(--navy2);padding:6px 10px;border-radius:9px;flex:0 0 auto;text-align:center;min-width:76px}
+.empty{padding:38px 20px;text-align:center;color:var(--muted);font-size:14.5px}
+.empty svg{width:38px;height:38px;opacity:.32;margin-bottom:10px}
+.empty b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px;font-family:var(--serif);font-weight:600}
+.tabs{display:flex;gap:6px;overflow:auto;padding:4px;background:#EBF0F7;border-radius:12px;margin-bottom:18px}
+.tabs button{padding:10px 16px;border-radius:9px;font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.chips{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin-bottom:14px}
+.chip{padding:8px 14px;border-radius:20px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip:hover:not(.on){border-color:#C6D2E4;color:var(--navy)}
+.searchbar{position:relative;margin-bottom:14px}
+.searchbar input{padding-left:42px;background:#fff}
+.searchbar svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.icobtn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1.5px solid var(--line);background:#fff;color:var(--muted);transition:.14s;flex:0 0 auto}
+.icobtn:hover{background:#F2F6FB;color:var(--navy);border-color:#C6D2E4}
+.icobtn svg{width:16px;height:16px}
+.icobtn.danger:hover{background:var(--dangerbg);color:var(--danger);border-color:#F0CBD2}
+
+/* items */
+.item{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:12px}
+.item.urgent{border-left:4px solid var(--warn)}
+.item.overdue{border-left:4px solid var(--danger)}
+.item.done{border-left:4px solid var(--ok)}
+.item.unverified{border-left:4px solid var(--warn)}
+.item-top{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.item-top .body{flex:1;min-width:200px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;margin-bottom:3px}
+.item h4{font-size:17px;line-height:1.3}
+.item .meta{font-size:13px;color:var(--muted);margin-top:5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.item .desc{font-size:14.5px;color:#2B3A50;margin-top:10px;white-space:pre-line;line-height:1.6}
+.item-foot{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px solid var(--line2)}
+.item-foot .spacer{margin-left:auto}
+.deadline-big{font-family:var(--serif);font-size:16px;color:var(--navy);font-weight:600}
+.ficon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex:0 0 auto;letter-spacing:.02em}
+.note-item{display:flex;gap:13px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid var(--line2)}
+.note-item:last-child{border-bottom:0}
+.note-item:hover{background:#FAFBFD}
+.note-item .main-c{flex:1;min-width:0;cursor:pointer}
+.note-item .t{font-size:15px;font-weight:600;line-height:1.35}
+.note-item .m{font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+.note-item .actions{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#fff;flex:0 0 auto}
+.av-sm{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:800;flex:0 0 auto}
+
+/* timetable */
+.day-block{margin-bottom:14px}
+.slot{display:flex;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line2)}
+.slot:last-child{border-bottom:0}
+.slot .subj{flex:1;min-width:0}
+.slot .subj b{font-size:15.5px;color:var(--ink);display:block}
+.slot .subj span{font-size:13px;color:var(--muted)}
+.slot.now{background:#F3F8FF}
+
+/* calendar */
+.cal-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cal-nav h3{flex:1;text-align:center;font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.cal .dow{background:#F7F9FC;padding:8px 4px;text-align:center;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cal .cell{background:#fff;min-height:92px;padding:6px 7px;position:relative}
+.cal .cell.out{background:#FAFBFD;opacity:.55}
+.cal .cell.today{background:#F3F8FF;box-shadow:inset 0 0 0 2px var(--navy3)}
+.cal .dn{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.cal .cell.today .dn{color:var(--navy3)}
+.ev{font-size:10.5px;padding:2px 5px;border-radius:5px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.ev.s-class{background:var(--infobg);color:var(--info)}
+.ev.s-deadline{background:var(--warnbg);color:var(--warn)}
+.ev.s-quiz{background:var(--dangerbg);color:var(--danger)}
+.ev.s-presentation{background:var(--purplebg);color:var(--purple)}
+.ev.s-event{background:#EEF2F8;color:#546479}
+
+.notice{display:flex;gap:11px;padding:13px 16px;border-radius:12px;font-size:14.5px;line-height:1.55;margin-bottom:16px}
+.notice svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px}
+.notice.info{background:var(--infobg);color:#1B3F66;border:1.5px solid #D3E2F2}
+.notice.warn{background:var(--warnbg);color:#7A4A0C;border:1.5px solid #F2DFC2}
+.notice.ok{background:var(--okbg);color:#125B41;border:1.5px solid #C8E6D9}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:11px 14px;border-bottom:1.5px solid var(--line);background:#F8FAFD;font-weight:700;white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#FAFBFD}
+.tbl-wrap{overflow:auto;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+.sel-role{padding:8px 10px;font-size:14px;border-radius:9px;width:auto;min-width:140px}
+.res-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:15px 17px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.res-card h4{font-size:15px;line-height:1.3}
+.res-card p{font-size:13.5px;color:var(--muted);flex:1}
+.res-card .src{font-size:11.5px;color:var(--navy3);font-family:var(--mono);word-break:break-all}
+.term{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px}
+.term b{font-family:var(--serif);font-size:15.5px;color:var(--navy);display:block}
+.term span{font-size:13.5px;color:#3A4A61}
+
+/* modal + toast */
+#modalWrap{position:fixed;inset:0;background:rgba(11,37,69,.5);backdrop-filter:blur(3px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:26px 16px;overflow:auto}
+#modalWrap.on{display:flex}
+.modal{background:#fff;border-radius:16px;box-shadow:var(--shadow-lg);width:100%;max-width:580px;animation:pop .2s ease;margin:auto}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.modal-h{display:flex;align-items:center;gap:12px;padding:17px 20px;border-bottom:1px solid var(--line2)}
+.modal-h h3{flex:1;font-size:18px}
+.modal-b{padding:20px;display:grid;gap:14px}
+.modal-f{padding:14px 20px;border-top:1px solid var(--line2);display:flex;gap:10px;justify-content:flex-end;background:#FAFBFD;border-radius:0 0 16px 16px;flex-wrap:wrap}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#toasts{position:fixed;bottom:22px;right:22px;z-index:200;display:flex;flex-direction:column;gap:10px;max-width:340px}
+.toast{background:var(--navy);color:#fff;padding:13px 16px;border-radius:12px;font-size:14.5px;box-shadow:var(--shadow-lg);display:flex;gap:10px;align-items:flex-start;animation:slide .22s ease}
+.toast.ok{background:#14624A}.toast.warn{background:#8A5310}.toast.err{background:#8C2F3D}
+.toast svg{width:17px;height:17px;flex:0 0 auto;margin-top:1px}
+@keyframes slide{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+.scrim{position:fixed;inset:0;background:rgba(11,37,69,.45);z-index:35;display:none}
+.scrim.on{display:block}
+
+@media(max-width:1080px){.home-grid{grid-template-columns:1fr}.g-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  #login{grid-template-columns:1fr}
+  .login-brand{padding:30px 24px}
+  .login-hero h1{font-size:28px;margin:20px 0 8px}
+  .login-feats{display:none}
+  .login-panel{padding:26px 20px}
+  .sidebar{position:fixed;left:0;top:0;transform:translateX(-100%);transition:.24s;box-shadow:var(--shadow-lg)}
+  .sidebar.open{transform:none}
+  .burger{display:grid}
+  .g-2,.g-3{grid-template-columns:1fr}
+  .view{padding:16px}
+  .topbar{padding:10px 14px;gap:10px}
+  .tb-date{display:none}
+  .cal .cell{min-height:66px}
+  .cal .ev{font-size:9px}
+  .f2{grid-template-columns:1fr}
+  th,td{padding:9px 10px}
+}
+@media(max-width:520px){.chip-user .nm{display:none}.tile .v{font-size:26px}}
+/* attendance grid */
+.att-cell{width:46px;height:42px;border:0;background:transparent;display:inline-grid;place-items:center;transition:.12s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.att-cell i{display:block;width:26px;height:26px;border-radius:50%;border:2px solid #C3D0E1;background:#fff;transition:.14s ease}
+.att-cell:hover i{border-color:var(--navy4);transform:scale(1.08)}
+.att-cell:active i{transform:scale(.94)}
+.att-cell.on i{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 4px rgba(24,122,86,.15)}
+.att-cell.on:hover i{box-shadow:0 0 0 5px rgba(24,122,86,.2)}
+.att-legend{display:inline-flex;align-items:center;gap:6px}
+.att-legend i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #C3D0E1;background:#fff;vertical-align:-3px}
+.att-legend.on i{background:var(--ok);border-color:var(--ok)}
+.att-hint{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px;background:#F8FAFD;border-top:1px solid var(--line2);font-size:13.5px;color:var(--muted)}
+/* chat */
+.chat-box{max-height:56vh;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#FAFBFD}
+.chat-msg{max-width:78%;padding:10px 13px;border-radius:14px;background:#fff;border:1.5px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.chat-msg.mine{align-self:flex-end;background:#EDF3FA;border-color:#D3E1F1}
+.chat-msg .who{font-size:11.5px;font-weight:800;color:var(--navy3);display:flex;gap:8px;align-items:center;margin-bottom:3px}
+.chat-msg .who span{font-weight:500;color:var(--muted)}
+.chat-msg p{font-size:14.5px;color:#22303F;white-space:pre-line}
+.chat-msg .tools{display:flex;gap:5px;margin-top:6px}
+.chat-msg.hidden-msg{opacity:.55;border-style:dashed}
+.chat-input{display:flex;gap:9px;padding:13px 16px;border-top:1px solid var(--line2);background:#fff}
+.member-pick{max-height:190px;overflow:auto;border:1.5px solid var(--line);border-radius:11px;padding:8px;background:#FBFCFE;display:grid;gap:4px}
+.member-pick label{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:#22303F;text-transform:none;letter-spacing:0;margin:0;padding:5px 6px;border-radius:8px;cursor:pointer}
+.member-pick label:hover{background:#EEF3FA}
+.member-pick input{width:auto}
+.member-chip{font-size:12px;background:#EEF2F8;color:#46566C;padding:3px 9px;border-radius:20px;font-weight:600}
+#printArea{display:none}
+@media print{
+  body.printing > *:not(#printArea){display:none !important}
+  body.printing #printArea{display:block !important}
+  #printArea{color:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  @page{margin:14mm}
+  .sidebar,.topbar,.page-head .btn,.no-print,.icobtn,.nav{display:none !important}
+  .view{padding:0;max-width:100%}
+  body{background:#fff}
+  .card{box-shadow:none;border-color:#ccc}
+}
+</style>
+</head>
+<body>
+<!-- ================= LOGIN ================= -->
+<div id="login">
+  <div class="login-brand">
+    <div class="brandmark">
+      <div class="glyph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18M5 7l7-3 7 3M5 7l-2.5 6a3 3 0 0 0 5 0L5 7zm14 0l-2.5 6a3 3 0 0 0 5 0L19 7z"/><path d="M8 21h8"/>
+        </svg>
+      </div>
+      <div><b>LEXHUB</b><span>LLB Class Portal</span></div>
+    </div>
+    <div class="login-hero">
+      <h1>One Class. One Platform. Better Learning.</h1>
+      <p>LLB 1st Semester, STMU ka apna portal — timetable, notes, assignments aur news, sab ek jagah.</p>
+      <div class="login-feats">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Timetable aur aaj ki classes — ek nazar mein</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Subject-wise notes, teacher se verified</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Assignment aur quiz ki deadline — reminder ke saath</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Har bande ka apna password — class ka data mehfooz</span></div>
+      </div>
+    </div>
+    <div class="login-foot">LEXHUB v2.0 · LLB 1st Semester, STMU · Super Admin: Shahryar Shahid</div>
+  </div>
+
+  <div class="login-panel">
+    <!-- step 1: pick name -->
+    <div class="step on" id="stepPick">
+      <h2>Apna naam chunein</h2>
+      <p class="sub">Neeche apna naam search karein, phir password daalein.</p>
+      <div class="roster-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="loginSearch" placeholder="Naam likhein…" autocomplete="off">
+      </div>
+      <div class="roster" id="loginRoster"></div>
+      <p class="help" style="margin-top:14px">Naam list mein nahi hai? CR (Athar Khan) ya Super Admin (Shahryar Shahid) se kehein ke woh aap ko add karein.</p>
+    </div>
+
+    <!-- step 2: password -->
+    <div class="step" id="stepPass"></div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-head">
+        <div class="glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M5 7l7-3 7 3M5 7l-2.5 6a3 3 0 0 0 5 0L5 7zm14 0l-2.5 6a3 3 0 0 0 5 0L19 7z"/><path d="M8 21h8"/>
+          </svg>
+        </div>
+        <div><b>LEXHUB</b><small>Class Portal</small></div>
+      </div>
+      <div class="sb-class">
+        <b>LLB 1st Semester</b>
+        <span>STMU · Batch 2026–27</span>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sb-foot"><b>LEXHUB v2.0</b><br>Data isi device par save hota hai.<br>Settings se backup lein.</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="burger" id="burger" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="tb-title" id="tbTitle">Home</div>
+        <div class="tb-date" id="tbDate"></div>
+        <div class="tb-right"><div class="chip-user" id="userChip"></div></div>
+      </header>
+      <main class="view" id="view"></main>
+    </div>
+  </div>
+</div>
+
+<div id="modalWrap"><div class="modal" id="modal"></div></div>
+<div id="toasts"></div>
+<script>
+/* ============================================================
+   LEXHUB v2 — core: data, users, passwords, storage, helpers
+   ============================================================ */
+const LS_KEY = 'lexhub.v3';
+
+/* ---------- fixed class data ---------- */
+const SUBJECTS = [
+  { id:'law', short:'Intro to Law', name:'Introduction to Law and Legal Systems', teacher:'Sir Sardar Ali',     code:'LILL-1043', color:'#13315C' },
+  { id:'psy', short:'Psychology',   name:'Psychology',                          teacher:'Mam Insibat Raheem', code:'LPSY-1063', color:'#2E5A88' },
+  { id:'pak', short:'Pak Studies',  name:'Pakistan Studies',                    teacher:'Mam Adeela Batool',  code:'LPKS-1052', color:'#0B6B57' },
+  { id:'ict', short:'ICT',          name:'Applications of Information and Communication Technologies', teacher:'Mam Jaezba Firdous', code:'LICT-1033', color:'#63458F' },
+  { id:'qr',  short:'QR',           name:'Quantitative Reasoning-I',            teacher:'Mam Sana Tariq',     code:'LQTR-1013', color:'#9E5D0E' },
+  { id:'eng', short:'Functional English', name:'Functional English',            teacher:'Sir Khursheed Ali',  code:'LFNG-1023', color:'#A03243' },
+];
+const SUBJECT_IDS = SUBJECTS.map(s=>s.id);
+
+const STUDENT_NAMES = [
+  'Abdul Hanan','Abdul Rehman Sheikh','Abu Baker Rubbani','Ansa Amir','Asim Ali Raziq',
+  'Hussain Muhammad Aftab','Asma Liaqat','Athar Khan','Ayesha Batool','Ayesha Hadees',
+  'Azniya Pervaiz','Muhammad Talha','Hamza Zahoor Abbasi','Hifza Rafique','Mahzaib Mughal',
+  'Huzaifa Mahmood','Iqrar ul Hassan Raja','Muhammad Aryan Bilal','Muhammad Mubashir','Lallain Hashim',
+  'Muhammad Omer Ayub Paracha','Muhammad Sajid Khan','Muhammad Umer Aftab','Muhammad Atif','Muhammad Hassan',
+  'Naima Sabir','Najeebullah','Obaidullah','Sadan Khan','Sameer Ahmed',
+  'Sangeen Khan','Shahid Alam','Shehla Bano','Sumera Gul','Syed Ali Hassan Bukhari',
+  'Tara Alam','Touseef Sajid','Waqar Ahmad','Yahya Nadeem','Yusra Zafar',
+  'Zainab Zahoor','Habib ur Rehman','Qasim Zafar','Ishtiaq Hussain','Muhammad Abdullah Hayat',
+  'Savera Afraz','Aqsa Walayat','Shahryar Shahid','Sana Urooj','Jaam Muhammad Ali Laar'
+];
+const TEACHER_USERS = [
+  { id:'t-jaezba',   name:'Mam Jaezba Firdous', subjectId:'ict' },
+  { id:'t-insibat',  name:'Mam Insibat Raheem', subjectId:'psy' },
+  { id:'t-sana',     name:'Mam Sana Tariq',     subjectId:'qr'  },
+  { id:'t-adeela',   name:'Mam Adeela Batool',  subjectId:'pak' },
+  { id:'t-khursheed',name:'Sir Khursheed Ali',  subjectId:'eng' },
+  { id:'t-sardar',   name:'Sir Sardar Ali',     subjectId:'law' },
+];
+const BASE_STUDENTS = STUDENT_NAMES.map((name,i)=>({ id:'u-'+slugify(name), name, roll:i+1, kind:'student' }));
+const BASE_TEACHERS = TEACHER_USERS.map(t=>({ id:t.id, name:t.name, roll:null, kind:'teacher', subjectId:t.subjectId }));
+
+const ADMIN_NAME = 'Shahryar Shahid';
+const CR_NAME = 'Athar Khan';
+
+const ROLE_LABEL = { super_admin:'Super Admin', cr:'Class Rep', teacher:'Teacher', student:'Student' };
+const STAFF_ROLES = ['super_admin','cr','teacher'];
+
+const DAY_NAMES = { 1:'Monday', 2:'Tuesday', 3:'Wednesday', 4:'Thursday', 5:'Friday', 6:'Saturday', 0:'Sunday' };
+const DAY_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const NOTE_TYPES = { lecture:'Lecture notes', midterm:'Midterm notes', final:'Final exam notes', assignment:'Assignment', pastpaper:'Past paper', other:'Other' };
+const NEWS_CATS = { official:'University', teacher:'Teacher', schedule:'Class schedule', exam:'Exam', assignment:'Assignment', general:'General' };
+
+/* ---------- utils ---------- */
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const uid = (p='id')=>p+'_'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function slugify(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+const p2 = n=>String(n).padStart(2,'0');
+function subj(id){ return SUBJECTS.find(s=>s.id===id) || {id, short:'Other', name:'Other', color:'#546479', teacher:'—', code:''}; }
+function todayStr(){ const d=new Date(); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; }
+function isoDay(offset=0){ const d=new Date(); d.setDate(d.getDate()+offset); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; }
+function isoStamp(offsetDays=0,h=23,m=59){ const d=new Date(); d.setDate(d.getDate()+offsetDays); d.setHours(h,m,0,0); return d.toISOString(); }
+function ymdLocal(d){ const x=new Date(d); return `${x.getFullYear()}-${p2(x.getMonth()+1)}-${p2(x.getDate())}`; }
+function fmtDate(iso){ if(!iso) return '—'; const d=new Date(iso); if(isNaN(d)) return '—'; return `${p2(d.getDate())} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`; }
+function fmtDT(iso){
+  const d=new Date(iso); if(isNaN(d)) return '—';
+  let h=d.getHours(); const ap=h>=12?'PM':'AM'; h=h%12||12;
+  return `${p2(d.getDate())} ${MON[d.getMonth()].slice(0,3)} · ${h}:${p2(d.getMinutes())} ${ap}`;
+}
+function dtLocal(iso){ const d=new Date(iso); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`; }
+function fmtTime(t){ const [H,M]=String(t||'00:00').split(':').map(Number); const ap=H>=12?'PM':'AM'; const h=H%12||12; return `${h}:${p2(M)} ${ap}`; }
+function relTime(iso){
+  const diff = Date.now()-new Date(iso).getTime();
+  const mins = Math.round(diff/60000);
+  if(mins<1) return 'abhi';
+  if(mins<60) return mins+' min pehle';
+  const hrs = Math.round(mins/60);
+  if(hrs<24) return hrs+' ghante pehle';
+  const days = Math.round(hrs/24);
+  if(days===1) return 'kal';
+  if(days<30) return days+' din pehle';
+  return fmtDate(iso);
+}
+function daysUntil(iso){
+  const d=new Date(iso); if(isNaN(d)) return 0;
+  const a=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const n=new Date(); const b=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  return Math.round((a-b)/86400000);
+}
+function dueInfo(iso){
+  const t = new Date(iso).getTime()-Date.now();
+  const d = daysUntil(iso);
+  if(t<0) return {label:'Guzar gaya', cls:'overdue', badge:'danger', days:d, txt:`${Math.abs(d)} din pehle`, urgent:true};
+  if(t < 24*3600*1000) return {label:'Aaj!', cls:'urgent', badge:'warn', days:0, txt:`${Math.max(1,Math.round(t/3600000))} ghante baqi`, urgent:true};
+  if(d<=2) return {label:'Jald', cls:'urgent', badge:'warn', days:d, txt:`${d} din baqi`, urgent:true};
+  return {label:'Baqi hai', cls:'', badge:'info', days:d, txt:`${d} din baqi`, urgent:false};
+}
+function initials(name){
+  const p=String(name||'?').trim().split(/\s+/).filter(Boolean);
+  if(!p.length) return '?';
+  return p.length===1 ? p[0].slice(0,2).toUpperCase() : (p[0][0]+p[p.length-1][0]).toUpperCase();
+}
+const AV_COLORS=['#13315C','#2E5A88','#0B6B57','#63458F','#9E5D0E','#A03243','#1B6E7A','#4A5D23'];
+function avColor(name){ let h=0; for(const ch of String(name)) h=(h*31+ch.charCodeAt(0))>>>0; return AV_COLORS[h%AV_COLORS.length]; }
+function fileKind(fileName){
+  const n=String(fileName||'').toLowerCase();
+  if(n.endsWith('.pdf')) return {label:'PDF',color:'#A03243'};
+  if(/\.(doc|docx)$/.test(n)) return {label:'DOC',color:'#1E4A7A'};
+  if(/\.(ppt|pptx)$/.test(n)) return {label:'PPT',color:'#9E5D0E'};
+  if(/\.(xls|xlsx|csv)$/.test(n)) return {label:'XLS',color:'#0B6B57'};
+  if(/\.(jpg|jpeg|png|webp|gif)$/.test(n)) return {label:'IMG',color:'#63458F'};
+  if(/^https?:/.test(n)) return {label:'LINK',color:'#13315C'};
+  return {label:'FILE',color:'#546479'};
+}
+
+/* ---------- password hashing (salted, iterated SHA-256) ---------- */
+function sha256(ascii){
+  function rr(v,a){ return (v>>>a)|(v<<(32-a)); }
+  const maxWord = Math.pow(2,32);
+  let result='';
+  const words=[];
+  const asciiBitLength = ascii.length*8;
+  let hash = sha256.h = sha256.h || [];
+  const k = sha256.k = sha256.k || [];
+  let primeCounter = k.length;
+  const isComposite = {};
+  for(let candidate=2; primeCounter<64; candidate++){
+    if(!isComposite[candidate]){
+      for(let i=0;i<313;i+=candidate) isComposite[i]=candidate;
+      hash[primeCounter] = (Math.pow(candidate,.5)*maxWord)|0;
+      k[primeCounter++] = (Math.pow(candidate,1/3)*maxWord)|0;
+    }
+  }
+  ascii += '\x80';
+  while(ascii.length%64 - 56) ascii += '\x00';
+  for(let i=0;i<ascii.length;i++){
+    const j = ascii.charCodeAt(i);
+    if(j>>8) return '';
+    words[i>>2] |= j << ((3-i)%4)*8;
+  }
+  words[words.length] = ((asciiBitLength/maxWord)|0);
+  words[words.length] = (asciiBitLength);
+  for(let j=0;j<words.length;){
+    const w = words.slice(j, j+=16);
+    const oldHash = hash;
+    hash = hash.slice(0,8);
+    for(let i=0;i<64;i++){
+      const w15=w[i-15], w2=w[i-2];
+      const a=hash[0], e=hash[4];
+      const temp1 = hash[7] + (rr(e,6)^rr(e,11)^rr(e,25)) + ((e&hash[5])^((~e)&hash[6])) + k[i]
+        + (w[i] = (i<16) ? w[i] : (w[i-16] + (rr(w15,7)^rr(w15,18)^(w15>>>3)) + w[i-7] + (rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      const temp2 = (rr(a,2)^rr(a,13)^rr(a,22)) + ((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash = [(temp1+temp2)|0].concat(hash);
+      hash[4] = (hash[4]+temp1)|0;
+    }
+    for(let i=0;i<8;i++) hash[i] = (hash[i]+oldHash[i])|0;
+  }
+  for(let i=0;i<8;i++){
+    for(let j=3;j+1;j--){
+      const b = (hash[i]>>(j*8))&255;
+      result += ((b<16)?0:'')+b.toString(16);
+    }
+  }
+  return result;
+}
+function utf8(str){ return unescape(encodeURIComponent(String(str))); }
+function makeSalt(){
+  let s='';
+  const chars='abcdefghijklmnopqrstuvwxyz0123456789';
+  for(let i=0;i<12;i++) s+=chars[Math.floor(Math.random()*chars.length)];
+  return s;
+}
+function hashPassword(pw, salt){
+  let h = sha256(utf8(salt+'|'+pw));
+  for(let i=0;i<120;i++) h = sha256(utf8(h+salt));
+  return h;
+}
+
+/* ---------- fixed class passwords (one per person, all different) ---------- */
+const DEFAULT_PASSWORDS = {
+  "u-abdul-hanan": "truth741",
+  "u-abdul-rehman-sheikh": "fair382",
+  "u-abu-baker-rubbani": "book950",
+  "u-ansa-amir": "rule627",
+  "u-asim-ali-raziq": "guide418",
+  "u-hussain-muhammad-aftab": "court893",
+  "u-asma-liaqat": "just506",
+  "u-athar-khan": "pact274",
+  "u-ayesha-batool": "group639",
+  "u-ayesha-hadees": "order815",
+  "u-azniya-pervaiz": "grant340",
+  "u-muhammad-talha": "power762",
+  "u-hamza-zahoor-abbasi": "brief984",
+  "u-hifza-rafique": "code517",
+  "u-mahzaib-mughal": "bench263",
+  "u-huzaifa-mahmood": "writ841",
+  "u-iqrar-ul-hassan-raja": "gavel495",
+  "u-muhammad-aryan-bilal": "forum728",
+  "u-muhammad-mubashir": "file164",
+  "u-lallain-hashim": "note930",
+  "u-muhammad-omer-ayub-paracha": "claim572",
+  "u-muhammad-sajid-khan": "crown386",
+  "u-muhammad-umer-aftab": "seal649",
+  "u-muhammad-atif": "point813",
+  "u-muhammad-hassan": "fact257",
+  "u-naima-sabir": "equal491",
+  "u-najeebullah": "merit735",
+  "u-obaidullah": "deed186",
+  "u-sadan-khan": "title604",
+  "u-sameer-ahmed": "term928",
+  "u-sangeen-khan": "vote371",
+  "u-shahid-alam": "oath549",
+  "u-shehla-bano": "plea820",
+  "u-sumera-gul": "bail463",
+  "u-syed-ali-hassan-bukhari": "civic915",
+  "u-tara-alam": "case278",
+  "u-touseef-sajid": "right652",
+  "u-waqar-ahmad": "trust394",
+  "u-yahya-nadeem": "judge710",
+  "u-yusra-zafar": "proof586",
+  "u-zainab-zahoor": "peace149",
+  "u-habib-ur-rehman": "honor837",
+  "u-qasim-zafar": "noble421",
+  "u-ishtiaq-hussain": "norm965",
+  "u-muhammad-abdullah-hayat": "robe318",
+  "u-savera-afraz": "clear742",
+  "u-aqsa-walayat": "good506",
+  "u-shahryar-shahid": "hall894",
+  "u-sana-urooj": "star237",
+  "u-jaam-muhammad-ali-laar": "wise681",
+  "t-jaezba": "logic492",
+  "t-insibat": "mind830",
+  "t-sana": "prime275",
+  "t-adeela": "core618",
+  "t-khursheed": "skill941",
+  "t-sardar": "canon503",
+};
+
+const PW_WORDS = ["Apple", "Arrow", "Basket", "Bridge", "Camel", "Camera", "Candle", "Carpet", "Castle", "Chair", "City", "Class", "Clock", "Cloud", "Copper", "Court", "Cricket", "Crown", "Desert", "Doctor", "Eagle", "Earth", "Falcon", "Forest", "Garden", "Glass", "Gold", "Green", "Hammer", "Horse", "House", "Island", "Jacket", "Judge", "Kite", "Ladder", "Lamp", "Lawyer", "Lemon", "Lion", "Mango", "Market", "Medal", "Mirror", "Moon", "Mountain", "Music", "Needle", "Ocean", "Olive", "Orange", "Paper", "Pencil", "Pepper", "Pigeon", "Planet", "Plate", "Pocket", "Queen", "River", "Rocket", "Rose", "School", "Silver", "Spring", "Star", "Stone", "Sugar", "Table", "Tiger", "Tower", "Train", "Tree", "Valley", "Water", "Window", "Winter", "Wolf", "Zebra", "Zinc"];
+function genPassword(){
+  const accs = (state && state.accounts) ? Object.values(state.accounts).map(a=>a.pw) : [];
+  const taken = new Set(Object.values(DEFAULT_PASSWORDS).concat(accs));
+  for(let i=0;i<500;i++){
+    const pw = PW_WORDS[Math.floor(Math.random()*PW_WORDS.length)] + (100+Math.floor(Math.random()*900));
+    if(!taken.has(pw)) return pw;
+  }
+  return 'Lex'+Date.now().toString().slice(-5);
+}
+
+/* ---------- official LLB-1 timetable (exact ground truth, times only) ---------- */
+const TT_SET_ID = 'llb1-2026-10-09';   // bump this when the timetable is corrected
+const BREAK_PERIOD = { start:'13:05', end:'13:35', label:'Lunch / Prayer Break' };
+
+/* ---------- accounts ---------- */
+const PW_SET_ID = 'class-2026';   /* change this string when you replace the password list */
+function buildAccounts(){
+  const acc = {};
+  BASE_STUDENTS.concat(BASE_TEACHERS).forEach(u=>{
+    const pw = DEFAULT_PASSWORDS[u.id] || genPassword();
+    const salt = makeSalt();
+    acc[u.id] = { salt, hash: hashPassword(pw, salt), pw, at:new Date().toISOString(), fixed:true };
+  });
+  return acc;
+}
+
+/* ---------- state ---------- */
+let state = null;
+function seedState(){
+  return {
+    v:3,
+    session:null,
+    roles:{ ['u-'+slugify(ADMIN_NAME)]:'super_admin', ['u-'+slugify(CR_NAME)]:'cr' },
+    accounts: buildAccounts(),   // userId -> {salt, hash, pw, fixed}
+    pwSet: PW_SET_ID,            // which password list is loaded
+    ttSet: TT_SET_ID,            // which timetable version is loaded
+    addedUsers:[],        // extra members added later
+    removedUsers:[],      // members removed by staff
+    timetable: seedTimetable(),
+    notes:[],
+    tasks:[],
+    presentations:[],   // group presentations
+    attendance:{},      // key = date__slotId -> session
+    chat:[],            // anonymous chat messages
+    anonAlias:{},       // userId -> "Anon-7K" (stable nickname, no real name)
+
+    quizzes:[],
+    news:[],
+    events:[],
+    feedback:[],
+    submissions:{},       // taskId -> { userId: {at} }
+    seen:{},
+  };
+}
+function seedTimetable(){
+  const slot = (subjectId, start, end, room)=>({ id:uid('sl'), subjectId, start, end, room:room||'', isBreak:false, label:'' });
+  const brk  = ()=>({ id:uid('sl'), subjectId:null, start:BREAK_PERIOD.start, end:BREAK_PERIOD.end, room:'', isBreak:true, label:BREAK_PERIOD.label });
+  return {
+    // Monday — Functional English 10:20-11:15 · QR-I 11:15-13:05 · Pak Studies 13:35-15:25
+    1:[ slot('eng','10:20','11:15','CF 09'), slot('qr','11:15','13:05','CF 09'), brk(), slot('pak','13:35','15:25','CF 09') ],
+    // Tuesday — Intro to Law 09:25-11:15 · QR-I 11:15-12:10
+    2:[ slot('law','09:25','11:15','CF 09'), slot('qr','11:15','12:10','CF 07'), brk() ],
+    // Wednesday — Intro to Law 11:15-12:10 · ICT 12:10-13:05
+    3:[ slot('law','11:15','12:10','CS-06'), slot('ict','12:10','13:05','CS-06'), brk() ],
+    // Thursday — ICT 08:30-10:20 (Computer Lab) · Functional English 11:15-13:05
+    4:[ slot('ict','08:30','10:20','Computer Lab (General)'), slot('eng','11:15','13:05','CF 09'), brk() ],
+    // Friday — Psychology 09:25-10:20 (CF 09) · Psychology 10:20-12:10 (CF 07)
+    5:[ slot('psy','09:25','10:20','CF 09'), slot('psy','10:20','12:10','CF 07'), brk() ],
+    // Saturday / Sunday — no classes
+    6:[], 0:[]
+  };
+}
+function loadState(){
+  let raw=null;
+  try{ raw = localStorage.getItem(LS_KEY); }catch(e){}
+  if(raw){
+    try{
+      const s = JSON.parse(raw);
+      if(s && s.v===3){ state = Object.assign(seedState(), s); normalise(); return; }
+      if(s && s.v===2){
+        // migrate: keep all class data, switch to fixed passwords
+        state = Object.assign(seedState(), s);
+        state.v = 3;
+        state.accounts = buildAccounts();
+        normalise(); saveState();
+        setTimeout(()=>toast('Passwords ab fixed hain — Class page mein dekhein.','warn'), 900);
+        return;
+      }
+    }catch(e){ console.warn('bad saved data', e); }
+  }
+  state = seedState();
+  normalise();
+  saveState();
+}
+function normalise(){
+  const def = seedState();
+  ['timetable','roles','accounts','submissions','seen'].forEach(k=>{ if(!state[k]||typeof state[k]!=='object') state[k]=def[k]; });
+  [0,1,2,3,4,5,6].forEach(d=>{ if(!Array.isArray(state.timetable[d])) state.timetable[d]=[]; });
+  ['addedUsers','removedUsers','notes','tasks','quizzes','news','events','feedback','presentations','chat'].forEach(k=>{ if(!Array.isArray(state[k])) state[k]=[]; });
+  if(!state.attendance || typeof state.attendance!=='object') state.attendance = {};
+  if(!state.anonAlias || typeof state.anonAlias!=='object') state.anonAlias = {};
+  // a corrected timetable was shipped -> replace the saved one
+  if(state.ttSet !== TT_SET_ID){
+    state.timetable = seedTimetable();
+    state.ttSet = TT_SET_ID;
+  }
+  // a new password list was shipped -> reload everyone's default password once
+  if(state.pwSet !== PW_SET_ID){
+    state.accounts = buildAccounts();
+    state.pwSet = PW_SET_ID;
+  }
+  // every member must have an account with a password
+  allUsers().forEach(u=>{
+    if(!state.accounts[u.id]){
+      const pw = DEFAULT_PASSWORDS[u.id] || genPassword();
+      const salt = makeSalt();
+      state.accounts[u.id] = { salt, hash:hashPassword(pw,salt), pw, at:new Date().toISOString(), fixed:!!DEFAULT_PASSWORDS[u.id] };
+    }
+  });
+}
+let saveTimer=null;
+function saveState(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+    catch(e){
+      try{
+        state.notes.forEach(n=>{ n.fileData=''; });
+        localStorage.setItem(LS_KEY, JSON.stringify(state));
+        toast('Storage bhar gaya — bari files ka preview hata diya, record mehfooz hai.','warn');
+      }catch(e2){ toast('Save nahi ho saka. Class page se backup lein.','err'); }
+    }
+  }, 100);
+  if(typeof syncSchedule === 'function') syncSchedule();
+}
+
+/* ---------- users & roles ---------- */
+function allUsers(){
+  const removed = state.removedUsers||[];
+  return [...BASE_STUDENTS, ...BASE_TEACHERS, ...(state.addedUsers||[])].filter(u=>!removed.includes(u.id));
+}
+function userById(id){
+  return allUsers().find(u=>u.id===id) || (BASE_STUDENTS.concat(BASE_TEACHERS).find(u=>u.id===id)) || {id, name:'(removed user)', kind:'student', roll:null};
+}
+function userName(id){ return userById(id).name; }
+function currentUser(){ return state.session ? userById(state.session) : null; }
+function myRole(){
+  const u = currentUser();
+  if(!u) return null;
+  if(u.kind==='teacher') return 'teacher';
+  return state.roles[u.id] || 'student';
+}
+function isStaff(){ return STAFF_ROLES.includes(myRole()); }
+function isSuperAdmin(){ return myRole()==='super_admin'; }
+function isMe(id){ return id===state.session; }
+function staffCount(){ return allUsers().filter(u=>STAFF_ROLES.includes(u.kind==='teacher'?'teacher':(state.roles[u.id]||'student'))).length; }
+
+/* ---------- password api ---------- */
+function hasPassword(id){ return !!(state.accounts[id] && state.accounts[id].hash); }
+function setPassword(id, pw){
+  const salt = makeSalt();
+  state.accounts[id] = { salt, hash: hashPassword(pw, salt), pw, at:new Date().toISOString(), fixed:!!DEFAULT_PASSWORDS[id] && DEFAULT_PASSWORDS[id]===pw };
+  saveState();
+}
+function checkPassword(id, pw){
+  const a = state.accounts[id];
+  if(!a) return false;
+  return hashPassword(pw, a.salt) === a.hash;
+}
+function passwordOf(id){ return (state.accounts[id]||{}).pw || '—'; }
+function resetPassword(id){
+  const pw = DEFAULT_PASSWORDS[id] || genPassword();
+  setPassword(id, pw);
+  return pw;
+}
+
+/* ---------- domain helpers ---------- */
+function notesFor(subjectId){ return state.notes.filter(n=>n.subjectId===subjectId); }
+function mySubmission(taskId){ return (state.submissions[taskId]||{})[state.session] || null; }
+function taskStatus(t){
+  if(mySubmission(t.id)) return {key:'submitted', label:'Submit ho gaya', badge:'ok', cls:'done', info:null};
+  const du = dueInfo(t.deadline);
+  return {key: du.days<0?'overdue':du.urgent?'soon':'upcoming', label:du.label, badge:du.badge, cls:du.cls, info:du};
+}
+function timetableFor(day){
+  return [...(state.timetable[day]||[])].sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+}
+function classesToday(){ return timetableFor(new Date().getDay()).filter(s=>!s.isBreak); }
+function hasTimetable(){ return Object.values(state.timetable).some(d=>d.length); }
+function nextClass(){
+  const now = new Date();
+  const cur = timetableFor(now.getDay()).filter(s=>!s.isBreak).find(s=>s.end && now < new Date(todayStr()+'T'+s.end+':00'));
+  if(cur) return {slot:cur, today:true};
+  for(let i=1;i<=7;i++){
+    const d = new Date(); d.setDate(d.getDate()+i);
+    const list = timetableFor(d.getDay()).filter(s=>!s.isBreak);
+    if(list.length) return {slot:list[0], today:false, date:d};
+  }
+  return null;
+}
+function openItems(){
+  const out = [];
+  state.tasks.forEach(t=>{
+    if(mySubmission(t.id)) return;
+    out.push({kind:'assignment', id:t.id, title:t.title, subjectId:t.subjectId, when:t.deadline, du:dueInfo(t.deadline), ref:t});
+  });
+  state.quizzes.forEach(q=>{
+    const du = dueInfo(q.date);
+    if(du.days>=-1) out.push({kind:'quiz', id:q.id, title:q.title, subjectId:q.subjectId, when:q.date, du, ref:q, confirmed:q.confirmed});
+  });
+  state.events.forEach(e=>{
+    if(e.type==='event') return;
+    const when = e.date+'T09:00:00';
+    const du = dueInfo(when);
+    if(du.days>=-1) out.push({kind: e.type, id:e.id, title:e.title, subjectId:e.subjectId, when, du, ref:e});
+  });
+  return out.sort((a,b)=>new Date(a.when)-new Date(b.when));
+}
+function allStudents(){
+  return allUsers().filter(u=>u.kind==='student').sort((a,b)=>(a.roll||999)-(b.roll||999));
+}
+
+/* ---------- attendance ---------- */
+const PRES_STATUS = ['Planned','In progress','Ready','Presented'];
+function minutesBetween(a,b){
+  if(!a||!b) return 0;
+  const [h1,m1]=a.split(':').map(Number), [h2,m2]=b.split(':').map(Number);
+  return (h2*60+m2)-(h1*60+m1);
+}
+/* 1 hour class -> 1 attendance · 2 hour class -> 2 attendances */
+function attendancePeriods(start,end){
+  const mins = minutesBetween(start,end);
+  if(mins<=0) return 1;
+  return Math.max(1, Math.min(4, Math.round(mins/60)));
+}
+function periodRanges(start,end,n){
+  const total = minutesBetween(start,end) || 60;
+  const step = Math.round(total/n);
+  const out=[];
+  const [h,m]=start.split(':').map(Number);
+  let cur = h*60+m;
+  for(let i=0;i<n;i++){
+    const a=cur, b=cur+step;
+    const f=mins=>p2(Math.floor(mins/60)%24)+':'+p2(mins%60);
+    out.push(f(a)+'–'+f(b));
+    cur = b;
+  }
+  return out;
+}
+function slotsForDate(dateStr){
+  const d = new Date(dateStr+'T00:00:00');
+  if(isNaN(d)) return [];
+  return timetableFor(d.getDay()).filter(s=>!s.isBreak);
+}
+function attKey(date,slotid){ return date+'__'+slotid; }
+function getSession(date,slotId){ return state.attendance[attKey(date,slotId)] || null; }
+function ensureSession(date, slot){
+  const key = attKey(date, slot.id);
+  if(!state.attendance[key]){
+    const periods = attendancePeriods(slot.start, slot.end);
+    const records = {};
+    allStudents().forEach(u=>records[u.id] = new Array(periods).fill(1)); // sab present se shuru
+    state.attendance[key] = { key, date, slotId:slot.id, subjectId:slot.subjectId, start:slot.start, end:slot.end,
+      periods, records, updatedAt:new Date().toISOString(), updatedBy:state.session };
+    saveState();
+  }
+  return state.attendance[key];
+}
+function sessionCounts(session){
+  let present=0, total=0;
+  Object.values(session.records||{}).forEach(arr=>arr.forEach(v=>{ total++; if(v) present++; }));
+  return {present,total};
+}
+function attendanceStats(uid){
+  const out={ total:0, present:0, bySubject:{}, sessions:0 };
+  Object.values(state.attendance).forEach(s=>{
+    const rec=(s.records||{})[uid];
+    if(!rec) return;
+    out.sessions++;
+    rec.forEach(v=>{ out.total++; if(v) out.present++; });
+    const sb = out.bySubject[s.subjectId] || (out.bySubject[s.subjectId]={total:0,present:0});
+    rec.forEach(v=>{ sb.total++; if(v) sb.present++; });
+  });
+  return out;
+}
+function pct(a,b){ return b? Math.round(a/b*100) : 0; }
+function attendanceSessionsSorted(){
+  return Object.values(state.attendance).sort((a,b)=> (b.date+ (b.start||'')).localeCompare(a.date+ (a.start||'')));
+}
+
+/* ---------- anonymous chat ---------- */
+function anonAliasFor(uid){
+  if(!state.anonAlias[uid]){
+    const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let a='';
+    for(let i=0;i<3;i++) a+=chars[Math.floor(Math.random()*chars.length)];
+    state.anonAlias[uid] = 'Anon-'+a;
+    saveState();
+  }
+  return state.anonAlias[uid];
+}
+function chatVisible(){ return state.chat.filter(m=>m.status!=='hidden'); }
+
+function newsSorted(){
+  return [...state.news].sort((a,b)=>{
+    if(!!a.pinned!==!!b.pinned) return a.pinned?-1:1;
+    return new Date(b.createdAt)-new Date(a.createdAt);
+  });
+}
+/* ============================================================
+   LEXHUB v3 — ONLINE SYNC (Supabase)
+   Ek hi link, sab members, data server par (shared).
+   ============================================================ */
+const SUPA_URL = 'https://ucdtbhlhpapufaekbvwe.supabase.co';
+const SUPA_KEY = 'sb_publishable_Psw_m6dUl5LB0jV9cq-RHQ_YDATYrWm';
+const TOKEN_KEY = 'lexhub.token';
+const SUPA_TIMEOUT = 14000;
+const POLL_MS = 5000;
+
+const SYNC = {
+  token:null, seq:0, last:{}, gen:0, pushedGen:0,
+  online:false, timer:null, poll:null, busy:false,
+  me:null, ready:false
+};
+
+/* ---------- low level ---------- */
+async function apiRpc(fn, args){
+  const ctl = new AbortController();
+  const to = setTimeout(()=>ctl.abort(), SUPA_TIMEOUT);
+  try{
+    const res = await fetch(SUPA_URL + '/rest/v1/rpc/' + fn, {
+      method:'POST',
+      headers:{ 'apikey':SUPA_KEY, 'Authorization':'Bearer '+SUPA_KEY, 'Content-Type':'application/json' },
+      body: JSON.stringify(args || {}),
+      signal: ctl.signal
+    });
+    const txt = await res.text();
+    if(!res.ok) throw new Error('http '+res.status+' '+txt.slice(0,180));
+    return txt ? JSON.parse(txt) : null;
+  } finally { clearTimeout(to); }
+}
+function saveToken(t){
+  SYNC.token = t;
+  try{ if(t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); }catch(e){}
+}
+function storedToken(){ try{ return localStorage.getItem(TOKEN_KEY); }catch(e){ return null; } }
+
+/* ---------- members (roles, passwords, added/removed) ---------- */
+function applyMembers(list){
+  if(!Array.isArray(list) || !list.length) return false;
+  const before = JSON.stringify([state.roles, state.removedUsers, state.addedUsers]);
+  const baseIds = {};
+  [...BASE_STUDENTS, ...BASE_TEACHERS].forEach(u=>{ baseIds[u.id]=1; });
+  const roles = {}, removed = [], added = [];
+  let accChanged = false;
+  list.forEach(m=>{
+    if(!m || !m.id) return;
+    if(m.removed){ removed.push(m.id); }
+    else if(!baseIds[m.id]){ added.push({ id:m.id, name:m.name, roll:m.roll, kind:m.kind||'student' }); }
+    if(m.kind !== 'teacher') roles[m.id] = m.role || 'student';
+    if(m.alias) state.anonAlias[m.id] = m.alias;
+    if(m.pw){
+      const cur = state.accounts[m.id];
+      if(!cur || cur.pw !== m.pw){
+        state.accounts[m.id] = { salt:'server', hash:'server', pw:m.pw, at:new Date().toISOString(), fixed:!!DEFAULT_PASSWORDS[m.id] };
+        accChanged = true;
+      }
+    }
+  });
+  state.roles = roles;
+  state.removedUsers = removed;
+  state.addedUsers = added;
+  if(SYNC.me){
+    const me = list.find(m=>m.id===SYNC.me.id);
+    if(me){ SYNC.me = me; if(me.alias) state.anonAlias[me.id] = me.alias; }
+  }
+  const after = JSON.stringify([state.roles, state.removedUsers, state.addedUsers]);
+  return before !== after || accChanged;
+}
+
+/* ---------- docs -> state ---------- */
+const ARRAY_COLLS = ['notes','tasks','quizzes','news','events','feedback','presentations','chat'];
+
+function applyDoc(c, i, d){
+  if(!c || !i || !d || typeof d !== 'object') return false;
+  if(c==='attendance'){
+    if(!d.key) return false;
+    state.attendance[d.key] = d; return true;
+  }
+  if(c==='submission'){
+    const t=d.taskId, u=d.uid;
+    if(!t || !u) return false;
+    state.submissions[t] = state.submissions[t] || {};
+    state.submissions[t][u] = { at:d.at || null };
+    return true;
+  }
+  if(c==='timetable'){
+    const dow = Number(d.dow);
+    if(!(dow >= 0 && dow <= 6)) return false;
+    if(!Array.isArray(state.timetable[dow])) state.timetable[dow] = [];
+    const arr = state.timetable[dow];
+    const k = arr.findIndex(x=>x.id===i);
+    if(k >= 0) arr[k] = d; else arr.push(d);
+    arr.sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+    return true;
+  }
+  if(ARRAY_COLLS.includes(c)){
+    if(!Array.isArray(state[c])) state[c] = [];
+    const arr = state[c];
+    const k = arr.findIndex(x=>x.id===i);
+    if(k >= 0) arr[k] = d; else arr.push(d);
+    return true;
+  }
+  return false;
+}
+function removeDoc(c, i){
+  if(!c || !i) return false;
+  if(c==='attendance'){ if(state.attendance[i]){ delete state.attendance[i]; return true; } return false; }
+  if(c==='submission'){
+    const p = String(i).split('__'); const t = p[0], u = p.slice(1).join('__');
+    if(state.submissions[t] && state.submissions[t][u]){
+      delete state.submissions[t][u];
+      if(!Object.keys(state.submissions[t]).length) delete state.submissions[t];
+      return true;
+    }
+    return false;
+  }
+  if(c==='timetable'){
+    let hit = false;
+    for(const k in state.timetable){
+      const arr = state.timetable[k] || [];
+      const n = arr.filter(x=>x.id !== i);
+      if(n.length !== arr.length){ state.timetable[k] = n; hit = true; }
+    }
+    return hit;
+  }
+  if(ARRAY_COLLS.includes(c)){
+    const arr = state[c] || [];
+    const n = arr.filter(x=>x.id !== i);
+    if(n.length !== arr.length){ state[c] = n; return true; }
+  }
+  return false;
+}
+
+function applyPull(r, full){
+  if(!r || r.error) return;
+  if(full){
+    ARRAY_COLLS.forEach(k=>{ state[k] = []; });
+    state.attendance = {};
+    state.submissions = {};
+    state.timetable = { 0:[], 1:[], 2:[], 3:[], 4:[], 5:[], 6:[] };
+    state.ttSet = TT_SET_ID;
+  }
+  let changed = applyMembers(r.members);
+  (r.docs || []).forEach(o=>{ if(applyDoc(o.c, o.i, o.d)) changed = true; });
+  (r.dels || []).forEach(o=>{ if(removeDoc(o.c, o.i)) changed = true; });
+  if(Array.isArray(state.chat)) state.chat.sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));
+  if(r.seq != null) SYNC.seq = Number(r.seq) || 0;
+  if(r.me){ SYNC.me = r.me; if(r.me.alias) state.anonAlias[r.me.id] = r.me.alias; }
+  SYNC.online = true;
+  if(!SYNC.dirty && !SYNC.busy) syncBaseline();
+  if(changed) afterRemoteChange();
+  netBadge();
+}
+
+/* ---------- state -> server ---------- */
+function writableColls(){
+  return isStaff()
+    ? ['notes','tasks','quizzes','news','events','feedback','presentations','chat','attendance','timetable','submission']
+    : ['notes','feedback','presentations','chat','submission'];
+}
+function collectItems(){
+  const map = {};
+  const put = (c,i,d)=>{ if(i==null) return; map[c+'|'+i] = { c, i:String(i), d }; };
+  const allow = writableColls();
+  ARRAY_COLLS.forEach(c=>{
+    if(!allow.includes(c)) return;
+    (Array.isArray(state[c]) ? state[c] : []).forEach(x=>{ if(x && x.id) put(c, x.id, x); });
+  });
+  if(allow.includes('attendance')){
+    Object.keys(state.attendance||{}).forEach(k=>{ const s = state.attendance[k]; if(s && s.key) put('attendance', s.key, s); });
+  }
+  if(allow.includes('timetable')){
+    for(let d=0; d<=6; d++){ (state.timetable[d]||[]).forEach(s=>{ if(s && s.id) put('timetable', s.id, s); }); }
+  }
+  if(allow.includes('submission')){
+    const subs = state.submissions || {};
+    Object.keys(subs).forEach(t=>{
+      Object.keys(subs[t]||{}).forEach(u=>{
+        if(!isStaff() && u !== state.session) return;
+        put('submission', t+'__'+u, { taskId:t, uid:u, at:(subs[t][u]||{}).at || null });
+      });
+    });
+  }
+  return map;
+}
+function syncBaseline(){
+  const map = collectItems();
+  const last = {};
+  Object.keys(map).forEach(k=>{ last[k] = JSON.stringify(map[k].d); });
+  SYNC.last = last;
+  SYNC.gen = 0; SYNC.pushedGen = 0; SYNC.dirty = false;
+}
+
+async function syncPushNow(){
+  if(!SYNC.token || !state.session || SYNC.busy) return;
+  const map = collectItems();
+  const allow = writableColls();
+  const items = [], dels = [];
+  Object.keys(map).forEach(k=>{ if(SYNC.last[k] !== JSON.stringify(map[k].d)) items.push(map[k]); });
+  Object.keys(SYNC.last).forEach(k=>{
+    if(k in map) return;
+    const idx = k.indexOf('|'); const c = k.slice(0, idx), i = k.slice(idx+1);
+    if(allow.includes(c)) dels.push({ c, i });
+  });
+  if(!items.length && !dels.length){ SYNC.dirty = false; return; }
+  const gen = SYNC.gen;
+  SYNC.busy = true;
+  try{
+    const batch = items.slice(0, 300), bdel = dels.slice(0, 300);
+    const r = await apiRpc('app_push', { p_token:SYNC.token, p_items:batch, p_dels:bdel });
+    if(r && r.error === 'session_expired'){ handleSessionExpired(); return; }
+    if(r && r.ok){
+      batch.forEach(it=>{ SYNC.last[it.c+'|'+it.i] = JSON.stringify(it.d); });
+      bdel.forEach(d=>{ delete SYNC.last[d.c+'|'+d.i]; });
+      SYNC.online = true;
+      const more = items.length > 300 || dels.length > 300;
+      if(gen === SYNC.gen && !more){ SYNC.dirty = false; SYNC.pushedGen = gen; }
+      else if(more){ setTimeout(()=>{ syncPushNow().catch(()=>{}); }, 60); }
+    }
+  }catch(e){
+    SYNC.online = false;
+  } finally { SYNC.busy = false; netBadge(); }
+}
+
+function syncSchedule(){
+  if(!SYNC.token || !state.session) return;
+  SYNC.gen++;
+  SYNC.dirty = true;
+  clearTimeout(SYNC.timer);
+  SYNC.timer = setTimeout(()=>{ syncPushNow().catch(()=>{}); }, 400);
+}
+
+/* ---------- polling ---------- */
+async function pullNow(full){
+  if(!SYNC.token) return null;
+  SYNC.lastErr = null;
+  try{
+    const t0 = Date.now();
+    const r = await apiRpc('app_pull', { p_token:SYNC.token, p_since: full ? 0 : SYNC.seq });
+    if(r && r.error === 'session_expired'){ SYNC.lastErr = 'expired'; handleSessionExpired(); return null; }
+    if(!r) return null;
+    pullNow.ms = Date.now() - t0;
+    applyPull(r, !!full);
+    return r;
+  }catch(e){
+    SYNC.lastErr = 'net';
+    SYNC.online = false; netBadge(); return null;
+  }
+}
+function startPolling(){
+  stopPolling();
+  SYNC.poll = setInterval(async ()=>{ await tick(); }, POLL_MS);
+}
+function stopPolling(){ if(SYNC.poll){ clearInterval(SYNC.poll); SYNC.poll = null; } }
+
+async function tick(){
+  if(!SYNC.token || !state.session) return;
+  if(state.session) await syncPushNow();
+  await pullNow(false);
+  if(SYNC.pending) afterRemoteChange();
+  netBadge();
+}
+
+function afterRemoteChange(){
+  if(!state.session) return;
+  const ae = document.activeElement;
+  const typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+  const wrap = $('#modalWrap');
+  const modalOpen = !!(wrap && wrap.classList.contains('on'));
+  if(typing || modalOpen){ SYNC.pending = true; return; }
+  SYNC.pending = false;
+  try{ renderView(); }catch(e){}
+}
+
+function handleSessionExpired(){
+  SYNC.online = false;
+  saveToken(null);
+  stopPolling();
+  SYNC.ready = false;
+  if(state.session){
+    state.session = null;
+    try{ saveState(); }catch(e){}
+    toast('Session khatam ho gayi — dobara login karein.', 'warn');
+    setTimeout(()=>{ location.reload(); }, 1200);
+  }
+}
+
+/* ---------- badge ---------- */
+function netBadge(){
+  if(!state || !state.session){ const e = document.getElementById('netBadge'); if(e) e.remove(); return; }
+  let el = document.getElementById('netBadge');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'netBadge';
+    el.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:80;font:600 11px/1.1 system-ui,-apple-system,sans-serif;padding:6px 10px;border-radius:99px;color:#fff;pointer-events:none;box-shadow:0 2px 10px rgba(16,32,56,.22);letter-spacing:.01em';
+    document.body.appendChild(el);
+  }
+  el.textContent = SYNC.online ? '● Online — sab ke sath shared' : '● Offline — sirf is device par';
+  el.style.background = SYNC.online ? '#0B6B57' : '#9E5D0E';
+}
+
+/* ---------- auth + admin api ---------- */
+function localPassOk(id, pw){
+  try{ if(checkPassword(id, pw)) return true; }catch(e){}
+  const a = state.accounts && state.accounts[id];
+  return !!(a && a.pw && pw && a.pw === pw);
+}
+async function apiLogin(loginId, pw){
+  return await apiRpc('app_login', { p_login:loginId, p_pw:pw });
+}
+async function apiLogout(){
+  if(!SYNC.token) return;
+  try{ await apiRpc('app_logout', { p_token:SYNC.token }); }catch(e){}
+  saveToken(null);
+  stopPolling();
+}
+async function apiAdmin(action, id, val, extra){
+  if(!SYNC.token) throw new Error('offline');
+  const r = await apiRpc('app_admin', { p_token:SYNC.token, p_action:action, p_id:id==null?null:String(id), p_val:val==null?null:String(val), p_extra:extra||null });
+  if(r && r.error) throw new Error(r.error);
+  return r;
+}
+async function apiRoster(){
+  try{ return await apiRpc('app_roster', {}); }catch(e){ return null; }
+}
+
+/* after a successful login: token + me + full pull */
+async function startOnlineSession(login, pw){
+  const r = await apiLogin(login, pw);
+  if(!r || r.error) return r || { error:'net' };
+  saveToken(r.token);
+  SYNC.me = r.me;
+  SYNC.ready = true;
+  const pulled = await pullNow(true);
+  if(!pulled) return { error:'net' };
+  startPolling();
+  netBadge();
+  return { ok:true, me:r.me };
+}
+
+/* boot: agar pehle se token hai to seedha andar le jao */
+async function tryResumeSession(){
+  const tk = storedToken();
+  if(!tk) return 'none';
+  SYNC.token = tk;
+  const r = await pullNow(true);
+  if(r && r.me){
+    SYNC.ready = true;
+    state.session = r.me.id;
+    startPolling();
+    return 'ok';
+  }
+  if(SYNC.lastErr === 'expired'){ saveToken(null); return 'expired'; }
+  // internet nahi mila -> cached state ke sath offline chalao
+  SYNC.online = false;
+  if(state.session) startPolling();
+  return 'net';
+}
+
+/* login screen ka roster server se taaza karo (naam/role only, no passwords) */
+async function refreshRosterFromServer(){
+  const list = await apiRoster();
+  if(Array.isArray(list) && list.length){
+    applyMembers(list.map(m=>({ ...m, removed:false })));
+    return true;
+  }
+  return false;
+}
+/* ============================================================
+   LEXHUB v2 — ui: icons, toast, modal, small components
+   ============================================================ */
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  calendar:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  files:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  check:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  news:'<path d="M3 11v3a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M18 8a5 5 0 0 1 0 8"/>',
+  scale:'<path d="M12 3v18M5 7l7-3 7 3M5 7l-2.5 6a3 3 0 0 0 5 0L5 7zm14 0l-2.5 6a3 3 0 0 0 5 0L19 7z"/><path d="M8 21h8"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  edit:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+  trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
+  alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/>',
+  bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  arrowL:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.8 12.2 8-8M16 4l4 4M13 7l4 4"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  print:'<path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/>',
+  save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/>',
+  grad:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  pin:'<path d="M12 17v5"/><path d="M9 10.8V4h6v6.8l3 3.2H6l3-3.2z"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/>',
+  chat:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/>',
+};
+function ic(name, extra=''){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="${extra}">${ICONS[name]||''}</svg>`;
+}
+function av(name, size=34){
+  return `<span class="av" style="width:${size}px;height:${size}px;background:${avColor(name)};font-size:${Math.round(size*0.38)}px">${initials(name)}</span>`;
+}
+function avSm(name){ return `<span class="av-sm" style="background:${avColor(name)}">${initials(name)}</span>`; }
+
+/* ---------- toast ---------- */
+function toast(msg, kind='ok'){
+  const el=document.createElement('div');
+  el.className='toast '+kind;
+  el.innerHTML = ic(kind==='ok'?'check':kind==='err'?'alert':kind==='warn'?'alert':'info')+`<div>${esc(msg)}</div>`;
+  $('#toasts').appendChild(el);
+  setTimeout(()=>{ el.style.transition='.3s'; el.style.opacity='0'; el.style.transform='translateX(18px)'; setTimeout(()=>el.remove(),300); }, 3800);
+}
+function emptyState(icon, title, urdu, actionHtml=''){
+  return `<div class="empty">${ic(icon)}<b>${esc(title)}</b><div class="urdu" style="margin-bottom:12px">${esc(urdu)}</div>${actionHtml}</div>`;
+}
+
+/* ---------- clipboard + printing ---------- */
+function copyText(txt){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); }
+    else{
+      const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    toast('Copy ho gaya: '+txt);
+  }catch(e){ toast('Copy nahi ho saka','warn'); }
+}
+function printHTML(html){
+  let pa=document.getElementById('printArea');
+  if(!pa){ pa=document.createElement('div'); pa.id='printArea'; document.body.appendChild(pa); }
+  pa.innerHTML=html;
+  document.body.classList.add('printing');
+  const done=()=>document.body.classList.remove('printing');
+  window.addEventListener('afterprint', done, {once:true});
+  setTimeout(()=>{ try{ window.print(); }catch(e){} setTimeout(done, 2500); }, 80);
+}
+
+/* ---------- modal ---------- */
+let modalSubmit=null;
+function openModal({title, body, submitLabel='Save karein', onSubmit, wide=false, hideSubmit=false}){
+  modalSubmit = onSubmit||null;
+  $('#modal').innerHTML = `
+    <div class="modal-h">
+      <h3>${esc(title)}</h3>
+      <button class="icobtn" data-close="1" aria-label="Band karein">${ic('x')}</button>
+    </div>
+    <div class="modal-b" id="modalBody">${body}</div>
+    <div class="modal-f">
+      <button class="btn btn-ghost" data-close="1">Band karein</button>
+      ${hideSubmit?'':`<button class="btn btn-primary" id="modalSubmit">${esc(submitLabel)}</button>`}
+    </div>`;
+  $('#modal').style.maxWidth = wide?'760px':'580px';
+  $('#modalWrap').classList.add('on');
+  setTimeout(()=>{ const f=$('#modalBody input:not([type=checkbox]):not([type=file]), #modalBody select, #modalBody textarea'); f&&f.focus(); },60);
+  $$('#modal [data-close]').forEach(b=>b.onclick=closeModal);
+  const sb=$('#modalSubmit'); if(sb&&modalSubmit) sb.onclick=()=>modalSubmit();
+}
+function closeModal(){ $('#modalWrap').classList.remove('on'); $('#modal').innerHTML=''; modalSubmit=null; }
+$('#modalWrap').addEventListener('mousedown', e=>{ if(e.target.id==='modalWrap') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+function confirmDelete(what, cb){
+  openModal({
+    title:'Pakka delete karna hai?',
+    hideSubmit:true,
+    body:`<div class="notice warn" style="margin:0">${ic('alert')}<div><strong>${esc(what)}</strong> hamesha ke liye delete ho jayega. Wapas nahi aayega.</div></div>`,
+    // submit handled manually below
+  });
+  const f=$('#modal').querySelector('.modal-f');
+  f.innerHTML = `<button class="btn btn-ghost" data-close="1">Nahi, wapas</button><button class="btn btn-danger" id="delYes">${ic('trash')} Haan, delete karein</button>`;
+  $$('#modal [data-close]').forEach(b=>b.onclick=closeModal);
+  $('#delYes').onclick = ()=>{ closeModal(); cb(); };
+}
+/* ============================================================
+   LEXHUB v2 — views
+   ============================================================ */
+
+/* ---------------------------- HOME ---------------------------- */
+function vHome(){
+  const u = currentUser();
+  const today = new Date();
+  const slots = classesToday().filter(s=>!s.isBreak);
+  const open = openItems();
+  const soon = open.filter(i=>i.du.urgent);
+  const week = open.filter(i=>i.du.days<=7 && i.du.days>=0);
+  const newNotes = state.notes.filter(n=>(Date.now()-new Date(n.uploadedAt).getTime())<7*86400000).length;
+  const news = newsSorted().slice(0,3);
+  const next = nextClass();
+  const pendingTasks = state.tasks.filter(t=>!mySubmission(t.id)).length;
+
+  return `
+  <div class="page-head">
+    <div class="ttl">
+      <h1>Assalam-o-Alaikum, ${esc(u.name.split(' ')[0])}</h1>
+      <p>${DAY_NAMES[today.getDay()]}, ${fmtDate(today)} · ${ROLE_LABEL[myRole()]||'Student'} ka account. Neeche aaj ka pura haal hai.</p>
+    </div>
+  </div>
+
+  ${soon.length ? `<div class="notice warn">${ic('bell')}<div><strong>Yaad rahe — ${soon.length} cheez jald due hai:</strong>
+    ${soon.slice(0,3).map(i=>esc(i.title)+' ('+esc(i.du.txt)+')').join(' · ')}</div></div>` : ''}
+
+  <div class="grid g-3" style="margin-bottom:16px">
+    <div class="tile" data-go="timetable">
+      <div class="ic">${ic('clock')}</div>
+      <div class="k">Aaj ki classes</div>
+      <div class="v">${slots.length}</div>
+      <div class="s">${next ? (next.today? 'Abhi: '+esc(subj(next.slot.subjectId).short) : 'Agli class: '+esc(subj(next.slot.subjectId).short)+' · '+DAY_NAMES[new Date(next.date).getDay()]) : 'Timetable add nahi hua'}</div>
+    </div>
+    <div class="tile warn" data-go="tasks">
+      <div class="ic">${ic('target')}</div>
+      <div class="k">Deadline / Quiz</div>
+      <div class="v">${week.length}</div>
+      <div class="s">agle 7 din mein · ${pendingTasks} assignment baqi</div>
+    </div>
+    <div class="tile ok" data-go="notes">
+      <div class="ic">${ic('files')}</div>
+      <div class="k">Naye notes</div>
+      <div class="v">${newNotes}</div>
+      <div class="s">pichle 7 din mein · kul ${state.notes.length} notes</div>
+    </div>
+  </div>
+
+  <div class="home-grid">
+    <div class="grid" style="gap:16px">
+      <div class="card">
+        <div class="card-h"><h3>Aaj ka schedule</h3><span class="badge grey">${DAY_NAMES[today.getDay()]}</span></div>
+        <div class="list">
+          ${slots.length ? slots.map(s=>{
+            const sub = subj(s.subjectId);
+            return `<div class="row">
+              <div class="timebox">${fmtTime(s.start)}</div>
+              <div class="main-c">
+                <div class="t">${esc(sub.name)}</div>
+                <div class="m">${esc(sub.teacher)}${s.room?' · '+esc(s.room):''}${s.end?' · '+fmtTime(s.end)+' tak':''}</div>
+              </div>
+              <div class="side"><span class="badge grey">${esc(sub.code)}</span></div>
+            </div>`;
+          }).join('') : emptyState('calendar','Aaj koi class nahi','Timetable abhi set nahi hua ya aaj chutti hai.',
+              isStaff()?`<button class="btn btn-primary btn-sm" data-act="add-slot">${ic('plus')} Timetable mein class add karein</button>`:'')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Deadlines aur quizzes</h3><span class="link" style="font-size:13px;color:var(--navy3);font-weight:700;cursor:pointer" data-go="tasks">Sab dekhein</span></div>
+        <div class="list">
+          ${open.length ? open.slice(0,6).map(i=>`
+            <div class="row">
+              <div class="main-c">
+                <div class="t">${esc(i.title)}</div>
+                <div class="m">${esc(subj(i.subjectId).short)} · ${i.kind==='quiz'?'Quiz':i.kind==='presentation'?'Presentation':i.kind==='exam'?'Exam':'Assignment'} · ${fmtDT(i.when)}</div>
+              </div>
+              <div class="side">
+                <span class="badge ${i.du.badge}">${esc(i.du.txt)}</span>
+                ${i.kind==='assignment'?`<button class="btn btn-ok btn-sm" data-submit="${i.id}">${ic('check')} Done</button>`:''}
+              </div>
+            </div>`).join('') : emptyState('check','Koi deadline nahi','Abhi koi assignment ya quiz pending nahi hai.')}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="gap:16px">
+      <div class="card">
+        <div class="card-h"><h3>Taza news</h3><span class="link" style="font-size:13px;color:var(--navy3);font-weight:700;cursor:pointer" data-go="news">Sab</span></div>
+        <div class="list">
+          ${news.length ? news.map(n=>`
+            <div class="row" style="cursor:pointer" data-go="news">
+              <div class="main-c"><div class="t">${esc(n.title)}</div>
+              <div class="m">${esc(NEWS_CATS[n.category]||n.category)} · ${relTime(n.createdAt)}</div></div>
+              <div class="side">${n.verified?'':'<span class="badge warn">?</span>'}</div>
+            </div>`).join('') : emptyState('news','Koi news nahi','Jab CR ya teacher kuch announce karega, yahan dikhega.',
+            isStaff()?`<button class="btn btn-primary btn-sm" data-act="add-news">${ic('plus')} News likhein</button>`:'')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Aap ka kaam</h3></div>
+        <div class="card-b" style="display:grid;gap:10px">
+          <div style="display:flex;justify-content:space-between;font-size:14.5px"><span>Assignments submit kiye</span><b>${state.tasks.filter(t=>mySubmission(t.id)).length} / ${state.tasks.length}</b></div>
+          <div style="height:10px;background:#EEF2F8;border-radius:20px;overflow:hidden">
+            <div style="height:100%;width:${state.tasks.length? Math.round(state.tasks.filter(t=>mySubmission(t.id)).length/state.tasks.length*100):0}%;background:var(--ok)"></div>
+          </div>
+          ${myRole()==='student' ? `<div style="display:flex;justify-content:space-between;font-size:14.5px"><span>Meri attendance</span><b>${(()=>{const st=attendanceStats(state.session); return st.total? pct(st.present,st.total)+'%' : '—';})()}</b></div>`:''}
+          <button class="btn btn-ghost btn-sm" data-go="tasks">${ic('target')} Tasks kholein</button>
+          <hr style="border:0;border-top:1px solid var(--line2)">
+          <div style="font-size:13px;color:var(--muted)">Apni baat anonymously likhne ke liye:</div>
+          <button class="btn btn-soft btn-sm" data-act="feedback">${ic('shield')} Feedback bhejein</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* -------------------------- TIMETABLE -------------------------- */
+function vTimetable(){
+  const day = route.tt.day;
+  const slots = timetableFor(day);
+  return `
+  <div class="page-head">
+    <div class="ttl"><h1>Timetable</h1>
+      <p>Hafte ka pura schedule. ${isStaff()?'Aap staff hain — koi bhi class add, edit ya delete kar sakte hain.':'Sirf dekh sakte hain. Tabdeeli ke liye CR ya teacher se kehein.'}</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost no-print" data-act="print" data-what="tt">${ic('print')} Print karein</button>
+      ${isStaff()?`<button class="btn btn-primary" data-act="add-slot">${ic('plus')} Class add karein</button>`:''}
+    </div>
+  </div>
+
+  <div class="chips">
+    ${[1,2,3,4,5,6,0].map(d=>`<button class="chip ${day===d?'on':''}" data-tt-day="${d}">${DAY_NAMES[d]}${d===new Date().getDay()?' · aaj':''}</button>`).join('')}
+  </div>
+
+  <div class="card day-block">
+    <div class="card-h"><h3>${DAY_NAMES[day]}</h3><span class="badge grey">${slots.length} class${slots.length===1?'':'es'}</span></div>
+    <div class="list">
+      ${slots.length ? slots.map(s=>{
+        const staffBtns = isStaff()?`<div style="display:flex;gap:6px">
+            <button class="icobtn" data-edit-slot="${s.id}|${day}" title="Edit">${ic('edit')}</button>
+            <button class="icobtn danger" data-del-slot="${s.id}|${day}" title="Delete">${ic('trash')}</button>
+          </div>`:'';
+        if(s.isBreak){
+          return `<div class="slot" style="background:#F8FAFD">
+            <div class="timebox" style="background:#EDF2F9;color:var(--muted)">${fmtTime(s.start)}<div style="font-size:11px;font-weight:600;color:var(--muted)">${fmtTime(s.end)}</div></div>
+            <div class="subj"><b style="color:var(--muted)">${esc(s.label||'Break')}</b><span>${ic('clock')} Break — koi class nahi</span></div>
+            ${staffBtns}
+          </div>`;
+        }
+        const sub=subj(s.subjectId);
+        return `<div class="slot">
+          <div class="timebox">${fmtTime(s.start)}${s.end?'<div style="font-size:11px;font-weight:600;color:var(--muted)">'+fmtTime(s.end)+'</div>':''}</div>
+          <div class="subj"><b>${esc(sub.name)}</b><span>${esc(sub.teacher)}${s.room?' · '+esc(s.room):''}</span></div>
+          ${staffBtns}
+        </div>`;
+      }).join('') : emptyState('calendar', DAY_NAMES[day]+' par koi class nahi',
+        isStaff()?'Neeche button se class add karein.':'Jab teacher/CR timetable update karega, yahan dikhega.',
+        isStaff()?`<button class="btn btn-primary btn-sm" data-act="add-slot">${ic('plus')} ${DAY_NAMES[day]} mein class add karein</button>`:'')}
+    </div>
+  </div>
+
+  <div class="card no-print" style="margin-top:6px">
+    <div class="card-h"><h3>Pura hafta</h3></div>
+    <div class="card-b" style="display:grid;gap:10px">
+      ${[1,2,3,4,5,6].map(d=>{
+        const list=timetableFor(d).filter(x=>!x.isBreak);
+        return `<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+          <div style="min-width:92px;font-weight:700;color:var(--navy);font-size:14px">${DAY_NAMES[d]}</div>
+          <div style="flex:1;font-size:14px;color:#33445C">${list.length? list.map(s=>`<span style="display:inline-flex;gap:5px;align-items:center;margin:0 14px 4px 0">
+            <span style="width:8px;height:8px;border-radius:50%;background:${subj(s.subjectId).color};display:inline-block"></span>
+            ${esc(subj(s.subjectId).short)} <span class="mono" style="color:var(--muted)">${fmtTime(s.start)}</span></span>`).join('') : '<span style="color:var(--muted)">—</span>'}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+/* ---------------------------- NOTES ---------------------------- */
+function vNotes(){
+  const f = route.notes;
+  let list = [...state.notes];
+  if(f.subject!=='all') list=list.filter(n=>n.subjectId===f.subject);
+  if(f.q.trim()){ const q=f.q.toLowerCase(); list=list.filter(n=>(n.title+' '+n.description+' '+subj(n.subjectId).name+' '+userName(n.uploadedBy)+' '+(n.fileName||'')).toLowerCase().includes(q)); }
+  list.sort((a,b)=>new Date(b.uploadedAt)-new Date(a.uploadedAt));
+
+  return `
+  <div class="page-head">
+    <div class="ttl"><h1>Notes Library</h1>
+      <p>Subject ke hisaab se notes, past papers aur assignments. Har note par likha hota hai kis ne diya aur kab. <strong>Verified</strong> ka matlab hai ke staff ne check kar liya.</p></div>
+    <button class="btn btn-primary" data-act="add-note">${ic('upload')} Notes upload karein</button>
+  </div>
+
+  <div class="chips">
+    <button class="chip ${f.subject==='all'?'on':''}" data-note-subject="all">Sab</button>
+    ${SUBJECTS.map(s=>`<button class="chip ${f.subject===s.id?'on':''}" data-note-subject="${s.id}">${esc(s.short)}</button>`).join('')}
+  </div>
+
+  <div class="searchbar">${ic('search')}<input id="noteSearch" placeholder="Note ka naam ya subject likhein…" value="${esc(f.q)}"></div>
+
+  ${list.length ? `<div class="card">
+      <div class="list">
+      ${list.map(n=>{
+        const fk=fileKind(n.fileName);
+        const mine=n.uploadedBy===state.session;
+        return `<div class="note-item">
+          <div class="ficon" style="background:${fk.color}">${fk.label}</div>
+          <div class="main-c" data-open-note="${n.id}">
+            <div class="t">${esc(n.title)}</div>
+            <div class="m">
+              <span>${esc(subj(n.subjectId).short)}</span>
+              <span>${NOTE_TYPES[n.type]||n.type}${n.lectureNo?' · Lec '+n.lectureNo:''}</span>
+              <span>${esc(userName(n.uploadedBy))}</span>
+              <span>${fmtDate(n.uploadedAt)}</span>
+            </div>
+          </div>
+          <div class="actions">
+            ${n.verified?`<span class="badge ok">${ic('check')} Verified</span>`:`<span class="badge warn">Check nahi hua</span>`}
+            ${isStaff()?`<button class="icobtn" data-verify="${n.id}" title="${n.verified?'Verification hatayein':'Verify karein'}">${ic(n.verified?'x':'check')}</button>`:''}
+            ${(isStaff()||mine)?`<button class="icobtn danger" data-del-note="${n.id}" title="Delete">${ic('trash')}</button>`:''}
+          </div>
+        </div>`;
+      }).join('')}
+      </div>
+    </div>`
+  : `<div class="card">${emptyState('files','Notes abhi khali hai','Sab se pehla note aap upload kar sakte hain — lecture ki photo, PDF ya link.',
+      `<button class="btn btn-primary btn-sm" data-act="add-note">${ic('upload')} Notes upload karein</button>`)}</div>`}`;
+}
+
+/* --------------------- TASKS (assignments & quizzes) --------------------- */
+function vTasks(){
+  const tab = route.tasks.tab;
+  const tasks = [...state.tasks].sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+  const quizzes = [...state.quizzes].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  return `
+  <div class="page-head">
+    <div class="ttl"><h1>Assignments & Quizzes</h1>
+      <p>Kya banana hai, kab tak jama karna hai, aur kis tarah. Deadline se 24 ghante pehle app khud yaad dilata hai.</p></div>
+    <div style="display:flex;gap:8px">
+      ${isStaff()? (tab==='assignments'
+        ? `<button class="btn btn-primary" data-act="add-task">${ic('plus')} Assignment add karein</button>`
+        : `<button class="btn btn-primary" data-act="add-quiz">${ic('plus')} Quiz add karein</button>`) : ''}
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="${tab==='assignments'?'on':''}" data-tab="assignments">Assignments <span class="badge grey" style="margin-left:6px">${tasks.length}</span></button>
+    <button class="${tab==='quizzes'?'on':''}" data-tab="quizzes">Quizzes <span class="badge grey" style="margin-left:6px">${quizzes.length}</span></button>
+  </div>
+
+  ${tab==='assignments' ? (tasks.length ? tasks.map(t=>{
+    const st = taskStatus(t);
+    const du = dueInfo(t.deadline);
+    const done = !!mySubmission(t.id);
+    return `<div class="item ${st.cls}">
+      <div class="item-top">
+        <div class="body">
+          <div class="kicker">${esc(subj(t.subjectId).short)} · ${esc(subj(t.subjectId).teacher)}</div>
+          <h4>${esc(t.title)}</h4>
+          <div class="meta"><span class="deadline-big">${ic('clock')} ${fmtDT(t.deadline)}</span>
+            <span class="badge ${st.badge}">${done?'Submit ho gaya':esc(du.txt)}</span>
+            ${t.format?`<span class="badge grey">${esc(t.format)}</span>`:''}</div>
+        </div>
+      </div>
+      <div class="desc">${esc(t.instructions)}</div>
+      ${t.teacherNote?`<div class="notice info" style="margin:12px 0 0">${ic('info')}<div><strong>Teacher ka kehna:</strong> ${esc(t.teacherNote)}</div></div>`:''}
+      <div class="item-foot">
+        ${done
+          ? `<span class="badge ok">${ic('check')} Aap ne submit kar diya</span>
+             <button class="btn btn-ghost btn-sm" data-unsubmit="${t.id}">Wapas undo</button>`
+          : `<button class="btn btn-primary btn-sm" data-submit="${t.id}">${ic('check')} Maine submit kar diya</button>`}
+        <span class="spacer"></span>
+        ${isStaff()?`<button class="btn btn-ghost btn-sm" data-edit-task="${t.id}">${ic('edit')} Edit</button>
+          <button class="btn btn-danger btn-sm" data-del-task="${t.id}">${ic('trash')} Delete</button>`:''}
+      </div>
+    </div>`;
+  }).join('') : `<div class="card">${emptyState('check','Abhi koi assignment nahi','Jab teacher ya CR assignment add karega, yahan deadline ke saath dikhega.',
+      isStaff()?`<button class="btn btn-primary btn-sm" data-act="add-task">${ic('plus')} Assignment add karein</button>`:'')}</div>`)
+  : (quizzes.length ? quizzes.map(q=>{
+    const du=dueInfo(q.date);
+    return `<div class="item ${du.cls}">
+      <div class="item-top">
+        <div class="body">
+          <div class="kicker">${esc(subj(q.subjectId).short)} · ${esc(subj(q.subjectId).teacher)}</div>
+          <h4>${esc(q.title)}</h4>
+          <div class="meta"><span class="deadline-big">${ic('calendar')} ${fmtDT(q.date)}</span>
+            <span class="badge ${du.badge}">${esc(du.txt)}</span>
+            ${q.confirmed?`<span class="badge ok">${ic('check')} Teacher ne confirm kiya</span>`:`<span class="badge warn">Confirm nahi hua</span>`}</div>
+        </div>
+      </div>
+      ${q.topics?`<div class="desc"><strong>Topics:</strong> ${esc(q.topics)}</div>`:''}
+      ${q.lectures?`<div class="desc" style="margin-top:4px"><strong>Yaad karein:</strong> ${esc(q.lectures)}</div>`:''}
+      <div class="item-foot">
+        ${isStaff()?`<button class="btn btn-ghost btn-sm" data-edit-quiz="${q.id}">${ic('edit')} Edit</button>
+          <button class="btn btn-danger btn-sm" data-del-quiz="${q.id}">${ic('trash')} Delete</button>`:`<span class="help">Taiyari ka waqt — best of luck.</span>`}
+      </div>
+    </div>`;
+  }).join('') : `<div class="card">${emptyState('target','Koi quiz nahi','Jab quiz ki date aayegi, yahan topics ke saath likha hoga.',
+      isStaff()?`<button class="btn btn-primary btn-sm" data-act="add-quiz">${ic('plus')} Quiz add karein</button>`:'')}</div>`)}`;
+}
+
+/* ----------------------------- NEWS ----------------------------- */
+function vNews(){
+  const list = newsSorted();
+  return `
+  <div class="page-head">
+    <div class="ttl"><h1>Class News</h1>
+      <p>Sirf zaroori baatein — university notice, teacher ki baat, schedule change. Jo confirm nahi hua, us par <strong>?</strong> ka nishan hota hai.</p></div>
+    ${isStaff()?`<button class="btn btn-primary" data-act="add-news">${ic('plus')} News likhein</button>`:''}
+  </div>
+
+  ${list.length ? list.map(n=>`
+    <div class="item ${n.verified?'':'unverified'}">
+      <div class="item-top">
+        <div class="body">
+          <div class="kicker">${esc(NEWS_CATS[n.category]||n.category)} · ${relTime(n.createdAt)}</div>
+          <h4>${n.pinned?'📌 ':''}${esc(n.title)}</h4>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${n.verified?`<span class="badge ok">${ic('check')} Confirmed</span>`:`<span class="badge warn">${ic('alert')} Confirm nahi hua</span>`}
+        </div>
+      </div>
+      <div class="desc">${esc(n.body)}</div>
+      <div class="item-foot">
+        <span class="help">${avSm(userName(n.authorId))} ${esc(userName(n.authorId))}</span>
+        <span class="spacer"></span>
+        ${isStaff()?`
+          <button class="icobtn" data-news-pin="${n.id}" title="Pin">${ic('pin')}</button>
+          <button class="icobtn" data-news-verify="${n.id}" title="${n.verified?'Unconfirmed karein':'Confirm karein'}">${ic(n.verified?'x':'check')}</button>
+          <button class="btn btn-ghost btn-sm" data-edit-news="${n.id}">${ic('edit')} Edit</button>
+          <button class="btn btn-danger btn-sm" data-del-news="${n.id}">${ic('trash')} Delete</button>`:''}
+      </div>
+    </div>`).join('')
+  : `<div class="card">${emptyState('news','Koi news nahi','CR ya teacher jab kuch announce karega, woh yahan appear hoga.',
+      isStaff()?`<button class="btn btn-primary btn-sm" data-act="add-news">${ic('plus')} Pehli news likhein</button>`:'')}</div>`}`;
+}
+
+/* --------------------------- CALENDAR --------------------------- */
+function eventsOn(dateStr){
+  const out=[];
+  const d=new Date(dateStr+'T00:00:00');
+  timetableFor(d.getDay()).forEach(s=>out.push({kind:'class', label:subj(s.subjectId).short, title:subj(s.subjectId).name+' · '+fmtTime(s.start), sub:'class', time:s.start}));
+  state.tasks.forEach(t=>{ if(ymdLocal(t.deadline)===dateStr) out.push({kind:'deadline', label:'Due: '+subj(t.subjectId).short, title:t.title, sub:'deadline'}); });
+  state.quizzes.forEach(q=>{ if(ymdLocal(q.date)===dateStr) out.push({kind:'quiz', label:'Quiz: '+subj(q.subjectId).short, title:q.title, sub:'quiz'}); });
+  state.presentations.forEach(p=>{ if(p.date===dateStr) out.push({kind:'presentation', label:((p.groupName||'Group')+': '+p.title).slice(0,20), title:p.title, sub:'presentation', ref:p, refType:'pres'}); });
+  state.events.forEach(e=>{ if(e.date===dateStr) out.push({kind:e.type, label:e.title.length>20?e.title.slice(0,19)+'…':e.title, title:e.title, sub: e.type==='presentation'?'presentation': e.type==='exam'?'quiz':'event', ref:e, refType:'event'}); });
+  return out;
+}
+function vCalendar(){
+  const {y,m}=route.cal;
+  const startPad = new Date(y,m,1).getDay();
+  const dim = new Date(y,m+1,0).getDate();
+  const cells=[];
+  for(let i=0;i<startPad;i++){ const d=new Date(y,m,1-startPad+i); cells.push({d,out:true}); }
+  for(let i=1;i<=dim;i++) cells.push({d:new Date(y,m,i),out:false});
+  while(cells.length%7!==0){ const last=cells[cells.length-1].d; const nd=new Date(last); nd.setDate(nd.getDate()+1); cells.push({d:nd,out:true}); }
+  const today=todayStr();
+  const monthEvents=[];
+  for(let i=1;i<=dim;i++){
+    const ds=`${y}-${p2(m+1)}-${p2(i)}`;
+    eventsOn(ds).forEach(e=>{ if(e.sub!=='class') monthEvents.push({...e,date:ds}); });
+  }
+  monthEvents.sort((a,b)=>a.date.localeCompare(b.date));
+
+  return `
+  <div class="page-head">
+    <div class="ttl"><h1>Calendar</h1>
+      <p>Timetable ki classes, assignment deadlines, quizzes aur presentations — sab ek calendar mein.</p></div>
+    ${isStaff()?`<button class="btn btn-primary" data-act="add-event">${ic('plus')} Event add karein</button>`:''}
+  </div>
+
+  <div class="cal-nav no-print">
+    <button class="icobtn" data-cal="-1" title="Pichla mahina">${ic('arrowL')}</button>
+    <h3>${MON[m]} ${y}</h3>
+    <button class="icobtn" data-cal="1" title="Agla mahina">${ic('arrowR')}</button>
+    <button class="btn btn-ghost btn-sm" data-cal="0">Aaj</button>
+  </div>
+
+  <div class="cal">
+    ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('')}
+    ${cells.map(c=>{
+      const ds=ymdLocal(c.d);
+      const evs=c.out?[]:eventsOn(ds);
+      return `<div class="cell ${c.out?'out':''} ${ds===today?'today':''}">
+        <div class="dn">${c.d.getDate()}</div>
+        ${evs.slice(0,3).map(e=>`<div class="ev s-${e.sub}" title="${esc(e.title)}">${esc(e.label)}</div>`).join('')}
+        ${evs.length>3?`<div class="ev s-event">+${evs.length-3}</div>`:''}
+      </div>`;
+    }).join('')}
+  </div>
+
+  <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted)" class="no-print">
+    <span style="display:flex;gap:6px;align-items:center"><span class="ev s-class" style="margin:0">Class</span> lecture</span>
+    <span style="display:flex;gap:6px;align-items:center"><span class="ev s-deadline" style="margin:0">Due</span> assignment</span>
+    <span style="display:flex;gap:6px;align-items:center"><span class="ev s-quiz" style="margin:0">Quiz</span> quiz / exam</span>
+    <span style="display:flex;gap:6px;align-items:center"><span class="ev s-presentation" style="margin:0">Presentation</span></span>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-h"><h3>${MON[m]} ki ahem tareekhein</h3><span class="badge grey">${monthEvents.length}</span></div>
+    <div class="list">
+      ${monthEvents.length ? monthEvents.map(e=>`
+        <div class="row">
+          <div class="timebox" style="background:${e.sub==='deadline'?'#FDF0DC':e.sub==='quiz'?'#FBEAEC':e.sub==='presentation'?'#F1ECF9':'#EEF2F8'};color:${e.sub==='deadline'?'#9E5D0E':e.sub==='quiz'?'#A03243':e.sub==='presentation'?'#63458F':'#546479'}">${fmtDate(e.date).slice(0,6)}</div>
+          <div class="main-c"><div class="t">${esc(e.title)}</div>
+            <div class="m">${e.kind==='deadline'?'Assignment deadline':e.kind==='quiz'?'Quiz':e.kind==='presentation'?'Presentation':e.kind==='exam'?'Exam':'Event'}</div></div>
+          <div class="side">${isStaff()&&e.ref?`<button class="icobtn danger" ${e.refType==='pres'?`data-pres-del="${e.ref.id}"`:`data-del-event="${e.ref.id}"`} title="Delete">${ic('trash')}</button>`:''}</div>
+        </div>`).join('') : emptyState('calendar','Is mahine kuch nahi','Classes aur deadlines automatically yahan aati hain.')}
+    </div>
+  </div>`;
+}
+
+/* ------------------------------ CLASS ------------------------------ */
+function vClass(){
+  const staff = isStaff();
+  const q = route.cls.q.toLowerCase();
+  const students = allUsers().filter(u=>u.kind==='student').filter(u=>u.name.toLowerCase().includes(q)||String(u.roll||'').includes(q));
+  const teachers = allUsers().filter(u=>u.kind==='teacher');
+  const me = currentUser();
+  const feedback = [...state.feedback].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  const pending = feedback.filter(f=>f.status==='pending');
+
+  return `
+  <div class="page-head">
+    <div class="ttl"><h1>Class & Settings</h1>
+      <p>Class ke log, roles, password aur backup. ${staff?'Aap staff hain — sab kuch manage kar sakte hain.':'Sirf list dekh sakte hain.'}</p></div>
+  </div>
+
+  <div class="grid g-2" style="margin-bottom:16px;align-items:start">
+    <div class="card">
+      <div class="card-h"><h3>Mera account</h3></div>
+      <div class="card-b">
+        <div class="who" style="margin-bottom:14px">
+          ${av(me.name,46)}
+          <div><div class="nm">${esc(me.name)}</div>
+            <div class="rl">${ROLE_LABEL[myRole()]||'Student'}${me.roll?' · Roll '+me.roll:''}${me.subjectId?' · '+esc(subj(me.subjectId).name):''}</div></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" data-act="change-pass">${ic('key')} Password badlein</button>
+          <button class="btn btn-danger btn-sm" data-act="logout">${ic('logout')} Sign out</button>
+        </div>
+        <p class="help" style="margin-top:12px">Har bande ka password fixed aur alag hai. Bhool jayein to CR ya teacher bata sakte hain (Class list mein har naam ke saath password likha hai) — ya reset se wapas default par aa jata hai.</p>
+      </div>
+    </div>
+
+    ${staff ? `<div class="card">
+      <div class="card-h"><h3>Feedback inbox</h3><span class="badge ${pending.length?'warn':'ok'}">${pending.length} naye</span>
+        <button class="btn btn-soft btn-sm" data-act="feedback">${ic('shield')} Feedback bhejein</button></div>
+      <div class="list" style="max-height:280px;overflow:auto">
+        ${feedback.length ? feedback.map(f=>`
+          <div class="row" style="align-items:flex-start">
+            <div class="main-c"><div class="t" style="font-size:14.5px;font-weight:500;white-space:normal">${esc(f.body)}</div>
+              <div class="m">${esc(f.category)} · ${relTime(f.createdAt)} · ${f.status==='approved'?'<span style="color:var(--ok)">publish</span>':f.status==='hidden'?'<span style="color:var(--danger)">hidden</span>':'<span style="color:var(--warn)">pending</span>'}</div></div>
+            <div class="side" style="gap:4px">
+              ${f.status!=='approved'?`<button class="icobtn" data-fb-ok="${f.id}" title="Publish" style="color:var(--ok)">${ic('check')}</button>`:''}
+              ${f.status!=='hidden'?`<button class="icobtn" data-fb-hide="${f.id}" title="Hide">${ic('x')}</button>`:''}
+              <button class="icobtn danger" data-fb-del="${f.id}" title="Delete">${ic('trash')}</button>
+            </div>
+          </div>`).join('') : emptyState('shield','Koi feedback nahi','Anonymous feedback yahan aayega.')}
+      </div>
+    </div>` : `<div class="card">
+      <div class="card-h"><h3>Anonymous feedback</h3></div>
+      <div class="card-b">
+        <p class="help" style="margin-bottom:12px">Padhaai, class ya kisi mushkil ke baare mein kuch kehna hai? Naam nahi likha jayega.</p>
+        <button class="btn btn-soft btn-sm" data-act="feedback">${ic('shield')} Feedback bhejein</button>
+      </div>
+    </div>`}
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-h">
+      <h3>Class members (${students.length})</h3>
+      ${staff?`<button class="btn btn-ghost btn-sm" data-act="print-passwords">${ic('print')} Sab passwords</button>
+        <button class="btn btn-primary btn-sm" data-act="add-member">${ic('userplus')} Member add karein</button>`:''}
+    </div>
+    <div style="padding:14px 18px 0">
+      <div class="searchbar">${ic('search')}<input id="memberSearch" placeholder="Naam ya roll number search karein…" value="${esc(route.cls.q)}"></div>
+    </div>
+    <div class="tbl-wrap" style="border:0;border-radius:0;max-height:520px;overflow:auto">
+      <table>
+        <thead><tr><th>Roll</th><th>Naam</th><th>Role</th>${staff?'<th>Password</th><th></th>':''}</tr></thead>
+        <tbody>
+          ${students.map(u=>{
+            const r = state.roles[u.id]||'student';
+            return `<tr>
+              <td class="mono" style="color:var(--muted)">${u.roll??'—'}</td>
+              <td><div style="display:flex;align-items:center;gap:9px">${avSm(u.name)}<span style="font-weight:600">${esc(u.name)}</span>
+                ${isMe(u.id)?'<span class="badge grey">aap</span>':''}
+                </div></td>
+              <td>${staff ? `<select class="sel-role" data-role="${u.id}" ${isMe(u.id)?'disabled':''}>
+                  ${['student','cr','super_admin'].map(x=>`<option value="${x}" ${r===x?'selected':''}>${ROLE_LABEL[x]}</option>`).join('')}
+                </select>` : `<span class="badge ${r==='super_admin'?'gold':r==='cr'?'info':'grey'}">${ROLE_LABEL[r]}</span>`}</td>
+              ${staff?`<td>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <span class="mono" style="font-weight:700;letter-spacing:.02em">${esc(passwordOf(u.id))}</span>
+                  <button class="icobtn" data-copy-pw="${u.id}" title="Copy password">${ic('copy')}</button>
+                </div></td>
+                <td>
+                <div style="display:flex;gap:6px">
+                  <button class="icobtn" data-reset-pass="${u.id}" title="Password reset karein">${ic('refresh')}</button>
+                  ${isMe(u.id)?'':`<button class="icobtn danger" data-remove-user="${u.id}" title="Remove">${ic('trash')}</button>`}
+                </div></td>`:''}
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-h"><h3>Teachers (${teachers.length})</h3><span class="badge purple">Full access</span></div>
+    <div class="list">
+      ${teachers.map(t=>`<div class="row">
+        ${avSm(t.name)}
+        <div class="main-c"><div class="t">${esc(t.name)}</div><div class="m">${esc(subj(t.subjectId).name)}</div></div>
+        <div class="side">${staff?`<span class="mono" style="font-weight:700">${esc(passwordOf(t.id))}</span>
+          <button class="icobtn" data-copy-pw="${t.id}" title="Copy">${ic('copy')}</button>
+          <button class="icobtn" data-reset-pass="${t.id}" title="Password reset">${ic('refresh')}</button>`:''}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  ${staff?`<div class="card">
+    <div class="card-h"><h3>Backup & data</h3></div>
+    <div class="card-b">
+      <p class="help" style="margin-bottom:12px">Class ka sara data isi browser mein save hota hai. Mahine mein ek dafa backup le lein — phone badalne par bhi kaam aayega.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" data-act="export">${ic('download')} Backup lein (JSON)</button>
+        <button class="btn btn-ghost btn-sm" data-act="import">${ic('upload')} Backup wapas lagayein</button>
+        <button class="btn btn-danger btn-sm" data-act="erase">${ic('trash')} Sara data erase karein</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" class="hide">
+    </div>
+  </div>`:''}`;
+}
+
+
+/* -------------------------- PRESENTATIONS -------------------------- */
+function canEditPres(p){ return isStaff() || (p.members||[]).includes(state.session); }
+function presCard(p){
+  const du = daysUntil(p.date);
+  const canEdit = canEditPres(p);
+  const members = (p.members||[]).map(id=>`<span class="member-chip">${esc(userName(id))}</span>`).join('');
+  return `<div class="item">
+    <div class="item-top">
+      <div class="body">
+        <div class="kicker">${esc(subj(p.subjectId).short)} · ${esc(p.groupName||'Group')}</div>
+        <h4>${esc(p.title)}</h4>
+        <div class="meta">
+          <span class="deadline-big">${ic('calendar')} ${fmtDate(p.date)}</span>
+          ${du>=0?`<span class="badge ${du<=2?'warn':'info'}">${du===0?'Aaj':du+' din baqi'}</span>`:`<span class="badge grey">Guzar gayi</span>`}
+          ${p.deadline?`<span class="badge warn">Material deadline: ${fmtDate(p.deadline)}</span>`:''}
+        </div>
+        <div class="m" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span class="help">Leader:</span> ${p.leaderId?`<span class="member-chip" style="background:var(--goldbg);color:var(--gold)">${esc(userName(p.leaderId))}</span>`:'<span class="help">—</span>'}
+          ${members || '<span class="help">Members add nahi hue</span>'}
+        </div>
+      </div>
+      <span class="badge ${p.status==='Presented'?'ok':p.status==='Ready'?'info':p.status==='In progress'?'warn':'grey'}">${esc(p.status||'Planned')}</span>
+    </div>
+    ${p.material?`<div class="desc"><strong>Material / link:</strong> ${/^https?:/.test(p.material)?`<a href="${esc(p.material)}" target="_blank" rel="noopener">${esc(p.material)}</a>`:esc(p.material)}</div>`:''}
+    ${p.notes?`<div class="desc" style="color:var(--muted)">${esc(p.notes)}</div>`:''}
+    <div class="item-foot">
+      ${canEdit?`<label style="margin:0;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:600">
+        Progress:
+        <select data-pres-status="${p.id}" style="width:auto;min-width:150px;padding:8px 10px">
+          ${PRES_STATUS.map(x=>`<option value="${x}" ${p.status===x?'selected':''}>${x}</option>`).join('')}
+        </select></label>`:`<span class="help">Progress: ${esc(p.status||'Planned')}</span>`}
+      <span class="spacer"></span>
+      ${isStaff()?`<button class="btn btn-ghost btn-sm" data-pres-edit="${p.id}">${ic('edit')} Edit</button>
+        <button class="btn btn-danger btn-sm" data-pres-del="${p.id}">${ic('trash')} Delete</button>`:''}
+    </div>
+  </div>`;
+}
+function vPresentations(){
+  const list = [...state.presentations].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const upcoming = list.filter(p=>daysUntil(p.date)>=-1);
+  const past = list.filter(p=>daysUntil(p.date)<-1);
+  return `
+  <div class="page-head">
+    <div class="ttl"><h1>Presentations</h1>
+      <p>Group presentations: topic, group, leader, members, date, material aur progress. Group ka koi member apni presentation ka progress khud update kar sakta hai.</p></div>
+    ${isStaff()?`<button class="btn btn-primary" data-act="add-pres">${ic('plus')} Presentation add karein</button>`:''}
+  </div>
+  ${upcoming.length ? `<h2 style="font-size:16px;margin:0 0 10px;display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block"></span>Aane wali</h2>${upcoming.map(presCard).join('')}` : ''}
+  ${past.length ? `<h2 style="font-size:16px;margin:20px 0 10px;display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#B9C6D6;display:inline-block"></span>Ho chuki</h2>${past.map(presCard).join('')}` : ''}
+  ${!list.length? `<div class="card">${emptyState('grad','Koi presentation nahi','Jab group presentation schedule hogi, staff yahan add karega — topic, group, members aur date ke saath.',
+    isStaff()?`<button class="btn btn-primary btn-sm" data-act="add-pres">${ic('plus')} Presentation add karein</button>`:'')}</div>`:''}`;
+}
+
+/* --------------------------- ATTENDANCE --------------------------- */
+function attHintHTML(session){
+  const c = sessionCounts(session);
+  return `<span class="att-legend on"><i></i></span> green circle = present
+    <span style="width:8px"></span>
+    <span class="att-legend"><i></i></span> khaali circle = absent
+    · ginti: <strong>${c.present}</strong> present / <strong>${c.total}</strong> total
+    ${session.updatedAt?` · last save: ${relTime(session.updatedAt)}`:''}`;
+}
+function attGrid(session, slot){
+  const students = allStudents();
+  const ranges = periodRanges(session.start || slot.start, session.end || slot.end, session.periods);
+  const counts = sessionCounts(session);
+  return `<div class="card" style="margin-top:12px">
+    <div class="card-h">
+      <h3>${esc(subj(session.subjectId).name)} · ${fmtTime(session.start||slot.start)}–${fmtTime(session.end||slot.end)}</h3>
+      <span class="badge info">${session.periods} attendance</span>
+      <button class="btn btn-ok btn-sm" data-att-all="1">${ic('check')} Sab present</button>
+      <button class="btn btn-ghost btn-sm" data-att-all="0">Sab clear</button>
+    </div>
+    <div class="tbl-wrap" style="border:0;border-radius:0;max-height:58vh;overflow:auto">
+      <table>
+        <thead><tr>
+          <th style="width:52px">#</th><th>Naam</th>
+          ${ranges.map((r,i)=>`<th style="text-align:center;white-space:nowrap">${i+1}<div style="font-weight:500;font-size:10px;color:var(--muted)">${r}</div></th>`).join('')}
+        </tr></thead>
+        <tbody>
+          ${students.map(u=>{
+            const rec = session.records[u.id] || new Array(session.periods).fill(0);
+            return `<tr>
+              <td class="mono" style="color:var(--muted)">${u.roll??'—'}</td>
+              <td style="font-weight:500">${esc(u.name)}${isMe(u.id)?' <span class="badge grey">aap</span>':''}</td>
+              ${rec.map((v,i)=>`<td style="text-align:center"><button class="att-cell ${v?'on':''}" data-att-mark="${u.id}|${i}" aria-pressed="${v?'true':'false'}" aria-label="${esc(u.name)} · ${ranges[i]} · ${v?'present':'absent'}" title="${esc(u.name)} · ${ranges[i]}"><i></i></button></td>`).join('')}
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="att-hint">
+      ${ic('info')}
+      <span id="attCount">${attHintHTML(session)}</span>
+    </div>
+  </div>`;
+}
+function vAttendance(){
+  const date = route.att.date || todayStr();
+  const slots = slotsForDate(date);
+  const openId = route.att.slotId;
+  const staff = isStaff();
+  const sessions = attendanceSessionsSorted();
+
+  if(!staff){
+    const st = attendanceStats(state.session);
+    return `
+    <div class="page-head">
+      <div class="ttl"><h1>Meri Attendance</h1>
+        <p>Aap ki apni attendance ka record. Doosre students ki attendance koi nahi dekh sakta.</p></div>
+    </div>
+    <div class="grid g-3" style="margin-bottom:16px">
+      <div class="tile ok"><div class="ic">${ic('check')}</div><div class="k">Kul attendance</div>
+        <div class="v">${st.total? pct(st.present,st.total)+'%' : '—'}</div>
+        <div class="s">${st.present} present / ${st.total} marks</div></div>
+      <div class="tile"><div class="ic">${ic('calendar')}</div><div class="k">Classes</div><div class="v">${st.sessions}</div><div class="s">jinki attendance lagi</div></div>
+      <div class="tile gold"><div class="ic">${ic('users')}</div><div class="k">Absent</div><div class="v">${st.total-st.present}</div><div class="s">marks</div></div>
+    </div>
+    ${Object.keys(st.bySubject).length ? `<div class="card">
+      <div class="card-h"><h3>Subject ke hisaab se</h3></div>
+      <div class="list">
+        ${Object.entries(st.bySubject).map(([sid,v])=>`
+          <div class="row">
+            <div class="main-c"><div class="t">${esc(subj(sid).name)}</div>
+              <div class="m">${v.present} / ${v.total} present</div></div>
+            <div class="side"><span class="badge ${pct(v.present,v.total)>=75?'ok':pct(v.present,v.total)>=60?'warn':'danger'}">${pct(v.present,v.total)}%</span></div>
+          </div>`).join('')}
+      </div>
+    </div>` : `<div class="card">${emptyState('users','Abhi attendance nahi lagi','Jab CR ya teacher attendance lagayega, aap ka record yahan dikhega.')}</div>`}`;
+  }
+
+  const selectedSlot = slots.find(s=>s.id===openId);
+  const session = selectedSlot ? getSession(date, selectedSlot.id) : null;
+
+  return `
+  <div class="page-head">
+    <div class="ttl"><h1>Attendance</h1>
+      <p>Class ke hisaab se attendance: 1 ghante ki class = <strong>1 mark</strong>, 2 ghante ki class = <strong>2 marks</strong>. Green = present, khaali = absent. Tap karke badlein — foran save hota hai.</p></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <label style="margin:0;font-size:12.5px">Tarikh</label>
+      <input type="date" id="attDate" value="${esc(date)}" style="width:auto">
+    </div>
+  </div>
+
+  ${slots.length ? slots.map(slot=>{
+    const ses = getSession(date, slot.id);
+    const c = ses ? sessionCounts(ses) : null;
+    const open = openId===slot.id;
+    return `<div class="card" style="margin-bottom:12px">
+      <div class="row" style="border:0">
+        <div class="timebox">${fmtTime(slot.start)}<div style="font-size:11px;font-weight:600;color:var(--muted)">${fmtTime(slot.end)}</div></div>
+        <div class="main-c">
+          <div class="t">${esc(subj(slot.subjectId).name)}</div>
+          <div class="m">${esc(subj(slot.subjectId).teacher)} · ${esc(slot.room||'')} · ${attendancePeriods(slot.start,slot.end)} attendance</div>
+        </div>
+        <div class="side">
+          ${c ? `<span class="badge ok">${c.present}/${c.total} present</span>` : `<span class="badge warn">mark nahi hui</span>`}
+          <button class="btn ${open?'btn-ghost':'btn-primary'} btn-sm" data-att-open="${slot.id}">${open?'Band karein':'Attendance lagayein'}</button>
+        </div>
+      </div>
+      ${open ? attGrid(ses || ensureSession(date, slot), slot) : ''}
+    </div>`;
+  }).join('')
+  : `<div class="card">${emptyState('calendar','Is din koi class nahi','Timetable ke mutabiq is tarikh par class nahi hai. Doosri tarikh chunein.')}</div>`}
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-h"><h3>Purani attendance</h3><span class="badge grey">${sessions.length}</span></div>
+    <div class="list">
+      ${sessions.length ? sessions.slice(0,12).map(s=>{
+        const c=sessionCounts(s);
+        return `<div class="row">
+          <div class="timebox" style="background:#EEF3FA;color:var(--navy2)">${fmtDate(s.date).slice(0,6)}</div>
+          <div class="main-c"><div class="t">${esc(subj(s.subjectId).short)} <span class="help">· ${fmtTime(s.start)}–${fmtTime(s.end)}</span></div>
+            <div class="m">${c.present} present / ${c.total} total · ${s.periods} attendance</div></div>
+          <div class="side"><button class="btn btn-ghost btn-sm" data-att-open-date="${s.date}|${s.slotId}">Kholien</button></div>
+        </div>`;
+      }).join('') : emptyState('users','Abhi koi attendance save nahi hui','Jab aap pehli class ki attendance lagayenge, woh yahan aayegi.')}
+    </div>
+  </div>`;
+}
+
+/* ------------------------- ANONYMOUS CHAT ------------------------- */
+function vChat(){
+  const msgs = isStaff() ? [...state.chat] : chatVisible();   // staff dekhe hidden bhi (restore ke liye)
+  const alias = anonAliasFor(state.session);
+  return `
+  <div class="page-head">
+    <div class="ttl"><h1>Anonymous Chat</h1>
+      <p>Class ke saath khul kar baat karein — <strong>naam kabhi save nahi hota</strong>. Har bande ka ek nickname hota hai, taake baat samajh mein rahe magar pehchaan chhupi rahe.</p></div>
+    <span class="badge purple" style="align-self:center;padding:8px 14px;font-size:13px">Aap: ${esc(alias)}</span>
+  </div>
+
+  <div class="notice info">${ic('shield')}<div>Badtameezi, kisi ka naam le kar tanqeed, ya zaati hamla karne par message hata diya jayega (staff moderate karta hai, magar naam kisi ko nazar nahi aata).</div></div>
+
+  <div class="card">
+    <div class="card-h"><h3>Chat</h3><span class="badge grey">${msgs.length} messages</span>
+      ${isStaff()?`<span class="help">Staff: galat message par trash dabayein</span>`:''}</div>
+    <div class="chat-box" id="chatBox">
+      ${msgs.length ? msgs.map(m=>`
+        <div class="chat-msg ${m.alias===alias?'mine':''} ${m.status==='hidden'?'hidden-msg':''}">
+          <div class="who">${esc(m.alias)}${m.alias===alias?' <span>(aap)</span>':''} <span>· ${relTime(m.createdAt)}</span>
+            ${m.status==='hidden'?'<span class="badge grey">hata diya</span>':''}</div>
+          <p>${esc(m.body)}</p>
+          ${isStaff()?`<div class="tools">
+            ${m.status!=='hidden'?`<button class="icobtn" data-chat-hide="${m.id}" title="Hide">${ic('x')}</button>`:`<button class="icobtn" data-chat-show="${m.id}" title="Wapas dikhayein">${ic('eye')}</button>`}
+            <button class="icobtn danger" data-chat-del="${m.id}" title="Delete">${ic('trash')}</button>
+          </div>`:''}
+        </div>`).join('') : emptyState('chat','Chat khali hai','Pehla message aap bhejein — koi naam nahi dikhega.')}
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Apni baat likhein… (naam save nahi hoga)" maxlength="600">
+      <button class="btn btn-primary" id="chatSend">${ic('arrowR')} Bhejein</button>
+    </div>
+  </div>`;
+}
+/* ============================================================
+   LEXHUB v2 — auth, router, actions, forms, boot
+   ============================================================ */
+let route = {
+  v:'home',
+  tt:{ day:new Date().getDay() },
+  notes:{ subject:'all', q:'' },
+  tasks:{ tab:'assignments' },
+  cal:{ y:new Date().getFullYear(), m:new Date().getMonth() },
+  cls:{ q:'' },
+  att:{ date: todayStr(), slotId:null },
+};
+
+const NAV = [
+  { id:'home',      label:'Home',        icon:'home' },
+  { id:'timetable', label:'Timetable',   icon:'clock' },
+  { id:'notes',     label:'Notes',       icon:'files' },
+  { id:'tasks',     label:'Assignments', icon:'check', badge:()=>state.tasks.filter(t=>!mySubmission(t.id)).length },
+  { id:'presentations', label:'Presentations', icon:'grad' },
+  { id:'attendance', label:'Attendance', icon:'users', badge:()=> typeof attendanceLeftToday==='function' && isStaff() ? attendanceLeftToday() : 0 },
+  { id:'news',      label:'News',        icon:'news',  badge:()=>isStaff()? state.news.filter(n=>!n.verified).length : 0 },
+  { id:'calendar',  label:'Calendar',    icon:'calendar' },
+  { id:'chat',      label:'Anon Chat',   icon:'chat' },
+  { id:'class',     label:'Class & Settings', icon:'shield', badge:()=>isStaff()? state.feedback.filter(f=>f.status==='pending').length : 0 },
+];
+const TITLES = { home:'Home', timetable:'Timetable', notes:'Notes Library', tasks:'Assignments & Quizzes',
+  presentations:'Presentations', attendance:'Attendance', news:'Class News', calendar:'Calendar',
+  chat:'Anonymous Chat', class:'Class & Settings' };
+
+function renderShell(){
+  const u = currentUser();
+  $('#nav').innerHTML = NAV.map(it=>{
+    const n = it.badge? it.badge():0;
+    return `<a data-go="${it.id}" class="${route.v===it.id?'on':''}">${ic(it.icon)}<span>${it.label}</span>${n?`<span class="cnt">${n}</span>`:''}</a>`;
+  }).join('');
+  $('#userChip').innerHTML = `${av(u.name,32)}<div><div class="nm">${esc(u.name)}</div><div class="rl">${ROLE_LABEL[myRole()]||'Student'}</div></div>`;
+  $('#tbTitle').textContent = TITLES[route.v]||'LEXHUB';
+  $('#tbDate').textContent = `${DAY_NAMES[new Date().getDay()]}, ${fmtDate(new Date())}`;
+}
+function renderView(){
+  const y = window.scrollY || window.pageYOffset || 0;
+  const saved = $$('#view .tbl-wrap').map(e=>e.scrollTop);
+  const fn = { home:vHome, timetable:vTimetable, notes:vNotes, tasks:vTasks, presentations:vPresentations,
+    attendance:vAttendance, news:vNews, calendar:vCalendar, chat:vChat, class:vClass }[route.v] || vHome;
+  $('#view').innerHTML = fn();
+  renderShell();
+  if(route.v==='chat'){ const box=$('#chatBox'); if(box) box.scrollTop = box.scrollHeight; }
+  // jahan tak scroll tha, wahin raho (sirf page badalne par upar jata hai)
+  $$('#view .tbl-wrap').forEach((e,i)=>{ if(saved[i]) e.scrollTop = saved[i]; });
+  try{ if(y) window.scrollTo(0, y); }catch(e){}
+}
+function attendanceLeftToday(){
+  const d = todayStr();
+  return slotsForDate(d).filter(s=>!getSession(d,s.id)).length;
+}
+
+function go(v){
+  route.v=v;
+  $('#sidebar').classList.remove('open');
+  $('#scrim').classList.remove('on');
+  renderView();
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+
+/* ============================ LOGIN ============================ */
+function roleOf(u){
+  if(u.kind==='teacher') return 'teacher';
+  return state.roles[u.id]||'student';
+}
+function renderRoster(q=''){
+  const list = allUsers().filter(u=>u.name.toLowerCase().includes(q.trim().toLowerCase()));
+  $('#loginRoster').innerHTML = list.map(u=>{
+    const r = roleOf(u);
+    const cls = r==='super_admin'?'admin':r==='cr'?'cr':r==='teacher'?'teacher':'';
+    return `<div class="roster-item" data-pick="${u.id}">
+      ${av(u.name,30)}
+      <span class="nm">${esc(u.name)}</span>
+      <span class="rl ${cls}">${ROLE_LABEL[r]}</span>
+      <span class="go">${ic('arrowR')}</span>
+    </div>`;
+  }).join('') || `<div class="empty" style="padding:24px">Is naam se koi nahi mila.</div>`;
+}
+function showStepPick(){
+  $('#stepPick').classList.add('on');
+  $('#stepPass').classList.remove('on');
+  $('#stepPass').innerHTML='';
+  pickedUser=null;
+}
+let pickedUser=null;
+function showStepPass(id){
+  pickedUser = id;
+  const u = userById(id);
+  const r = roleOf(u);
+  $('#stepPick').classList.remove('on');
+  $('#stepPass').classList.add('on');
+  $('#stepPass').innerHTML = `
+    <button class="btn btn-ghost btn-sm" id="backBtn" style="margin-bottom:16px">${ic('arrowL')} Naam badlein</button>
+    <div class="login-card">
+      <div class="who">${av(u.name,44)}
+        <div><div class="nm">${esc(u.name)}</div>
+          <div class="rl">${ROLE_LABEL[r]}${u.roll?' · Roll '+u.roll:''}${u.subjectId?' · '+esc(subj(u.subjectId).name):''}</div></div>
+      </div>
+    </div>
+    <h2>Apna password daalein</h2>
+    <p class="sub">Password nahi pata? <strong>Athar Khan (CR)</strong> ya <strong>Shahryar Shahid (Super Admin)</strong> se lein.</p>
+    <div id="passErr"></div>
+    <div class="field"><label>Password</label>
+      <input type="password" id="pw1" autocomplete="current-password" placeholder="Password yahan likhein">
+    </div>
+    <button class="btn btn-primary btn-block btn-lg" id="passBtn">Login karein</button>
+    <p class="help" style="margin-top:12px">Password sirf Athar ya Shahryar se lein. Login ke baad Class page se apna password badal sakte hain.</p>`;
+  $('#backBtn').onclick = showStepPick;
+  $('#passBtn').onclick = ()=>doPassSubmit();
+  $('#pw1').onkeydown = e=>{ if(e.key==='Enter') doPassSubmit(); };
+  setTimeout(()=>{ const el=$('#pw1'); el&&el.focus(); },80);
+}
+function passError(msg){
+  $('#passErr').innerHTML = `<div class="err">${ic('alert')}<div>${esc(msg)}</div></div>`;
+}
+async function doPassSubmit(){
+  const id = pickedUser;
+  const pw = ($('#pw1')?.value||'');
+  if(!pw) return passError('Password likhein.');
+  const btn = $('#passBtn');
+  if(btn){ btn.disabled=true; btn.textContent='Login ho raha hai…'; }
+  let r=null, netFail=false;
+  try{ r = await apiLogin(id, pw); }catch(e){ netFail = true; }
+  if(btn){ btn.disabled=false; btn.innerHTML='Login karein'; }
+  if(r && r.error==='bad_pw'){ SYNC.online=true; return passError('Password ghalat hai. Dobara koshish karein — ya Athar / Shahryar se sahi password lein.'); }
+  if(r && r.error==='no_user'){ SYNC.online=true; return passError('Ye naam server par nahi mila. Athar / Shahryar se poochein.'); }
+  if(netFail || !r || r.error){
+    // internet nahi -> local mode
+    if(!localPassOk(id,pw)) return passError('Internet nahi mil raha aur is device par password match nahi hua. Internet on kar ke dobara try karein (ya Athar / Shahryar se password lein).');
+    SYNC.online = false;
+    login(id,false);
+    toast('Offline mode — tabdeeliyan sirf is device par save hongi','warn');
+    return;
+  }
+  if(btn){ btn.disabled=true; btn.textContent='Class ka data load ho raha hai…'; }
+  saveToken(r.token);
+  SYNC.me = r.me;
+  const pulled = await pullNow(true);
+  if(btn){ btn.disabled=false; btn.innerHTML='Login karein'; }
+  if(!pulled) return passError('Login hua lekin data load nahi hua — internet check kar ke dobara try karein.');
+  SYNC.ready = true;
+  login(r.me.id,false);
+  startPolling();
+  netBadge();
+}
+function login(id, fresh){
+  state.session=id;
+  saveState();
+  $('#login').style.display='none';
+  $('#app').style.display='block';
+  route.v='home';
+  route.tt.day = new Date().getDay();
+  route.cal = { y:new Date().getFullYear(), m:new Date().getMonth() };
+  renderView();
+  setTimeout(()=>{
+    const first = currentUser().name.split(' ')[0];
+    toast(fresh ? `Password ban gaya — welcome, ${first}!` : `Welcome back, ${first}`);
+    const soon = openItems().filter(i=>i.du.urgent);
+    if(soon.length) setTimeout(()=>toast(`${soon.length} cheez jald due hai — Assignments page dekhein.`,'warn'), 800);
+    netBadge();
+  }, 250);
+}
+function logout(){
+  apiLogout();
+  stopPolling();
+  state.session=null;
+  saveState();
+  netBadge();
+  $('#app').style.display='none';
+  $('#login').style.display='grid';
+  showStepPick();
+  renderRoster($('#loginSearch').value||'');
+}
+
+/* ============================ ACTIONS ============================ */
+document.addEventListener('click', e=>{
+  const t = e.target;
+  const pick = a=>t.closest(`[${a}]`);
+  let el;
+
+  if((el=pick('data-go'))){ e.preventDefault(); go(el.dataset.go); return; }
+  if(t.closest('#userChip')){ go('class'); return; }
+
+  /* tabs / chips / navigation */
+  if((el=pick('data-tab'))){ route.tasks.tab=el.dataset.tab; renderView(); return; }
+  if((el=pick('data-tt-day'))){ route.tt.day=Number(el.dataset.ttDay); renderView(); return; }
+  if((el=pick('data-note-subject'))){ route.notes.subject=el.dataset.noteSubject; renderView(); return; }
+  if((el=pick('data-cal'))){
+    const d=Number(el.dataset.cal);
+    if(d===0){ route.cal={y:new Date().getFullYear(),m:new Date().getMonth()}; }
+    else { let m=route.cal.m+d,y=route.cal.y; if(m<0){m=11;y--;} if(m>11){m=0;y++;} route.cal={y,m}; }
+    renderView(); return;
+  }
+
+  /* notes */
+  if((el=pick('data-open-note'))){ const n=state.notes.find(x=>x.id===el.dataset.openNote); if(n) noteModal(n); return; }
+  if((el=pick('data-verify'))){
+    if(!isStaff()) return toast('Sirf staff verify kar sakta hai','warn');
+    const n=state.notes.find(x=>x.id===el.dataset.verify); if(!n) return;
+    n.verified=!n.verified; n.verifiedBy=n.verified?state.session:null; saveState(); closeModal(); renderView();
+    toast(n.verified?'Note verified ✓':'Verification hata di','ok'); return;
+  }
+  if((el=pick('data-del-note'))){
+    const n=state.notes.find(x=>x.id===el.dataset.delNote); if(!n) return;
+    if(!isStaff() && n.uploadedBy!==state.session) return toast('Aap sirf apna note delete kar sakte hain','warn');
+    confirmDelete('Note: '+n.title, ()=>{ state.notes=state.notes.filter(x=>x.id!==n.id); saveState(); renderView(); toast('Note delete ho gaya','ok'); });
+    return;
+  }
+
+  /* tasks */
+  if((el=pick('data-submit'))){
+    const id=el.dataset.submit;
+    state.submissions[id]=state.submissions[id]||{};
+    state.submissions[id][state.session]={at:new Date().toISOString()};
+    saveState(); renderView(); toast('Submit mark ho gaya ✓'); return;
+  }
+  if((el=pick('data-unsubmit'))){
+    const id=el.dataset.unsubmit;
+    if(state.submissions[id]) delete state.submissions[id][state.session];
+    saveState(); renderView(); toast('Submission undo ho gayi','warn'); return;
+  }
+  if((el=pick('data-edit-task'))){ const x=state.tasks.find(v=>v.id===el.dataset.editTask); if(x) taskForm(x); return; }
+  if((el=pick('data-del-task'))){
+    const x=state.tasks.find(v=>v.id===el.dataset.delTask); if(!x) return;
+    if(!isStaff()) return toast('Sirf staff delete kar sakta hai','warn');
+    confirmDelete('Assignment: '+x.title, ()=>{ state.tasks=state.tasks.filter(v=>v.id!==x.id); saveState(); renderView(); toast('Assignment delete ho gaya','ok'); });
+    return;
+  }
+  if((el=pick('data-edit-quiz'))){ const x=state.quizzes.find(v=>v.id===el.dataset.editQuiz); if(x) quizForm(x); return; }
+  if((el=pick('data-del-quiz'))){
+    const x=state.quizzes.find(v=>v.id===el.dataset.delQuiz); if(!x) return;
+    if(!isStaff()) return toast('Sirf staff delete kar sakta hai','warn');
+    confirmDelete('Quiz: '+x.title, ()=>{ state.quizzes=state.quizzes.filter(v=>v.id!==x.id); saveState(); renderView(); toast('Quiz delete ho gaya','ok'); });
+    return;
+  }
+
+  /* news */
+  if((el=pick('data-news-pin'))){
+    if(!isStaff()) return;
+    const n=state.news.find(x=>x.id===el.dataset.newsPin); if(!n) return;
+    n.pinned=!n.pinned; saveState(); renderView(); return;
+  }
+  if((el=pick('data-news-verify'))){
+    if(!isStaff()) return;
+    const n=state.news.find(x=>x.id===el.dataset.newsVerify); if(!n) return;
+    n.verified=!n.verified; saveState(); renderView();
+    toast(n.verified?'Confirmed mark kiya':'Ab "confirm nahi hua" dikhega','ok'); return;
+  }
+  if((el=pick('data-edit-news'))){ const n=state.news.find(x=>x.id===el.dataset.editNews); if(n) newsForm(n); return; }
+  if((el=pick('data-del-news'))){
+    const n=state.news.find(x=>x.id===el.dataset.delNews); if(!n) return;
+    if(!isStaff()) return toast('Sirf staff delete kar sakta hai','warn');
+    confirmDelete('News: '+n.title, ()=>{ state.news=state.news.filter(x=>x.id!==n.id); saveState(); renderView(); toast('News delete ho gayi','ok'); });
+    return;
+  }
+
+  /* calendar events */
+  if((el=pick('data-del-event'))){
+    const x=state.events.find(v=>v.id===el.dataset.delEvent); if(!x) return;
+    if(!isStaff()) return toast('Sirf staff delete kar sakta hai','warn');
+    confirmDelete('Event: '+x.title, ()=>{ state.events=state.events.filter(v=>v.id!==x.id); saveState(); renderView(); toast('Event delete ho gaya','ok'); });
+    return;
+  }
+
+  /* timetable slots */
+  if((el=pick('data-edit-slot'))){
+    const [id,day]=el.dataset.editSlot.split('|');
+    const s=(state.timetable[Number(day)]||[]).find(v=>v.id===id);
+    if(s) slotForm(s, Number(day)); return;
+  }
+  if((el=pick('data-del-slot'))){
+    const [id,day]=el.dataset.delSlot.split('|');
+    const s=(state.timetable[Number(day)]||[]).find(v=>v.id===id); if(!s) return;
+    if(!isStaff()) return toast('Sirf staff timetable badal sakta hai','warn');
+    confirmDelete(DAY_NAMES[day]+' ki class: '+subj(s.subjectId).name, ()=>{
+      state.timetable[Number(day)] = state.timetable[Number(day)].filter(v=>v.id!==id);
+      saveState(); renderView(); toast('Class hata di','ok');
+    });
+    return;
+  }
+
+  /* members */
+  if((el=pick('data-reset-pass'))){
+    const id=el.dataset.resetPass;
+    if(!isStaff()) return toast('Sirf staff password reset kar sakta hai','warn');
+    const def = DEFAULT_PASSWORDS[id];
+    openModal({
+      title:'Password reset karein?', hideSubmit:true,
+      body:`<div class="notice info" style="margin:0">${ic('key')}<div><strong>${esc(userName(id))}</strong> ka password
+        ${def? `<strong class="mono">${esc(def)}</strong> par wapas` : 'ek naya password'} set ho jayega.
+        ${def?'':' Naya password aap ko screen par nazar aayega.'}</div></div>`
+    });
+    const f=$('#modal .modal-f');
+    f.innerHTML=`<button class="btn btn-ghost" data-close="1">Nahi</button><button class="btn btn-primary" id="rsYes">${ic('refresh')} Reset karein</button>`;
+    $$('#modal [data-close]').forEach(b=>b.onclick=closeModal);
+    $('#rsYes').onclick=()=>{
+      const pw = resetPassword(id);
+      apiAdmin('password', id, pw).catch(()=>toast('Server par save nahi hua — internet check karein','err'));
+      closeModal(); renderView();
+      toast(`${userName(id)} ka password: ${pw}`,'ok');
+    };
+    return;
+  }
+  if((el=pick('data-copy-pw'))){ copyText(passwordOf(el.dataset.copyPw)); return; }
+  if((el=pick('data-remove-user'))){
+    const id=el.dataset.removeUser;
+    if(!isStaff() || id===state.session) return;
+    confirmDelete('Member: '+userName(id), ()=>{
+      const nm = userName(id);
+      state.removedUsers.push(id); saveState(); renderView();
+      toast(nm+' ko class list se hata diya','ok');
+      apiAdmin('remove', id).catch(()=>toast('Server par remove nahi hua — internet check karein','err'));
+    });
+    return;
+  }
+
+  /* feedback */
+  if((el=pick('data-fb-ok'))){
+    const f=state.feedback.find(x=>x.id===el.dataset.fbOk); if(!f||!isStaff()) return;
+    f.status='approved'; saveState(); renderView(); toast('Feedback publish ho gaya (bina naam ke)'); return;
+  }
+  if((el=pick('data-fb-hide'))){
+    const f=state.feedback.find(x=>x.id===el.dataset.fbHide); if(!f||!isStaff()) return;
+    f.status='hidden'; saveState(); renderView(); toast('Feedback hide kar diya','warn'); return;
+  }
+  if((el=pick('data-fb-del'))){
+    const f=state.feedback.find(x=>x.id===el.dataset.fbDel); if(!f||!isStaff()) return;
+    confirmDelete('Ye feedback', ()=>{ state.feedback=state.feedback.filter(x=>x.id!==f.id); saveState(); renderView(); toast('Feedback delete ho gaya','ok'); });
+    return;
+  }
+
+  /* attendance */
+  if((el=pick('data-att-open'))){
+    if(!isStaff()) return toast('Sirf staff attendance laga sakta hai','warn');
+    const id=el.dataset.attOpen;
+    route.att.slotId = route.att.slotId===id ? null : id;
+    renderView(); return;
+  }
+  if((el=pick('data-att-open-date'))){
+    const [date,slotId]=el.dataset.attOpenDate.split('|');
+    route.att.date=date; route.att.slotId=slotId; renderView(); return;
+  }
+  if((el=pick('data-att-mark'))){
+    if(!isStaff()) return;
+    const [uid,idx]=el.dataset.attMark.split('|');
+    const slot = slotsForDate(route.att.date).find(s=>s.id===route.att.slotId);
+    if(!slot) return;
+    const ses = ensureSession(route.att.date, slot);
+    const rec = ses.records[uid] || new Array(ses.periods).fill(0);
+    rec[Number(idx)] = rec[Number(idx)] ? 0 : 1;
+    ses.records[uid] = rec;
+    ses.updatedAt = new Date().toISOString(); ses.updatedBy = state.session;
+    saveState();
+    // sirf yehi circle update karo — page/table ka scroll hilta hi nahi
+    el.classList.toggle('on', !!rec[Number(idx)]);
+    el.setAttribute('aria-pressed', rec[Number(idx)] ? 'true' : 'false');
+    const cnt = document.getElementById('attCount');
+    if(cnt) cnt.innerHTML = attHintHTML(ses);
+    return;
+  }
+  if((el=pick('data-att-all'))){
+    if(!isStaff()) return;
+    const val = Number(el.dataset.attAll);
+    const slot = slotsForDate(route.att.date).find(s=>s.id===route.att.slotId);
+    if(!slot) return;
+    const ses = ensureSession(route.att.date, slot);
+    Object.keys(ses.records).forEach(uid=>{ ses.records[uid] = new Array(ses.periods).fill(val); });
+    ses.updatedAt = new Date().toISOString(); ses.updatedBy = state.session;
+    saveState(); renderView();
+    toast(val? 'Sab present mark kar diye ✓' : 'Sab clear kar diye','ok'); return;
+  }
+
+  /* presentations */
+  if((el=pick('data-pres-edit'))){ const p=state.presentations.find(x=>x.id===el.dataset.presEdit); if(p) presentationForm(p); return; }
+  if((el=pick('data-pres-del'))){
+    const p=state.presentations.find(x=>x.id===el.dataset.presDel); if(!p) return;
+    if(!isStaff()) return toast('Sirf staff delete kar sakta hai','warn');
+    confirmDelete('Presentation: '+p.title, ()=>{ state.presentations=state.presentations.filter(x=>x.id!==p.id); saveState(); renderView(); toast('Presentation delete ho gayi','ok'); });
+    return;
+  }
+
+  /* chat */
+  if(t.id==='chatSend'){ sendChat(); return; }
+  if((el=pick('data-chat-hide'))){
+    if(!isStaff()) return;
+    const m=state.chat.find(x=>x.id===el.dataset.chatHide); if(!m) return;
+    m.status='hidden'; saveState(); renderView(); toast('Message hata diya','warn'); return;
+  }
+  if((el=pick('data-chat-show'))){
+    if(!isStaff()) return;
+    const m=state.chat.find(x=>x.id===el.dataset.chatShow); if(!m) return;
+    m.status='visible'; saveState(); renderView(); return;
+  }
+  if((el=pick('data-chat-del'))){
+    if(!isStaff()) return;
+    const m=state.chat.find(x=>x.id===el.dataset.chatDel); if(!m) return;
+    confirmDelete('Ye message', ()=>{ state.chat=state.chat.filter(x=>x.id!==m.id); saveState(); renderView(); toast('Message delete ho gaya','ok'); });
+    return;
+  }
+
+  /* top-level actions */
+  if((el=pick('data-act'))){
+    const act=el.dataset.act;
+    if(act==='add-slot') return slotForm(null, route.tt.day);
+    if(act==='add-note') return noteForm();
+    if(act==='add-task'){ if(!isStaff()) return toast('Sirf staff add kar sakta hai','warn'); return taskForm(null); }
+    if(act==='add-quiz'){ if(!isStaff()) return toast('Sirf staff add kar sakta hai','warn'); return quizForm(null); }
+    if(act==='add-news'){ if(!isStaff()) return toast('Sirf staff news likh sakta hai','warn'); return newsForm(null); }
+    if(act==='add-event'){ if(!isStaff()) return toast('Sirf staff add kar sakta hai','warn'); return eventForm(); }
+    if(act==='add-pres'){ if(!isStaff()) return toast('Sirf staff add kar sakta hai','warn'); return presentationForm(null); }
+    if(act==='add-member'){ if(!isStaff()) return; return memberForm(); }
+    if(act==='change-pass') return changePassForm();
+    if(act==='logout') return openLogout();
+    if(act==='feedback') return feedbackForm();
+    if(act==='export') return doExport();
+    if(act==='import') return doImport();
+    if(act==='print') return printTimetable();
+    if(act==='print-passwords') return printPasswords();
+    if(act==='erase'){
+      if(!isStaff()) return;
+      openModal({title:'Sara data erase karein?', hideSubmit:true,
+        body:`<div class="notice warn" style="margin:0">${ic('alert')}<div>Notes, assignments, quizzes, news, timetable, submissions — <strong>sab kuch</strong> mit jayega. Class ki list aur passwords bhi reset ho jayenge. Ye wapas nahi aayega.</div></div>`});
+      const f=$('#modal .modal-f');
+      f.innerHTML=`<button class="btn btn-ghost" data-close="1">Nahi</button><button class="btn btn-danger" id="eraseYes">${ic('trash')} Haan, sab erase karein</button>`;
+      $$('#modal [data-close]').forEach(b=>b.onclick=closeModal);
+      $('#eraseYes').onclick=async ()=>{
+        closeModal();
+        try{ await apiAdmin('wipe'); }
+        catch(e){ return toast('Shared data erase nahi hua — internet check karein','err'); }
+        const myId = state.session;
+        state = seedState();
+        state.session = myId;
+        SYNC.last = {}; SYNC.gen = 0; SYNC.dirty = false;
+        saveState(); renderView();
+        toast('Sara shared data erase ho gaya','warn');
+      };
+      return;
+    }
+  }
+});
+
+/* change events */
+document.addEventListener('change', e=>{
+  const t=e.target;
+  if(t.id==='attDate'){ route.att.date = t.value || todayStr(); route.att.slotId=null; renderView(); return; }
+  if(t.dataset.presStatus){
+    const p=state.presentations.find(x=>x.id===t.dataset.presStatus); if(!p) return;
+    if(!canEditPres(p)) return toast('Sirf staff ya group ke member badal sakte hain','warn');
+    p.status=t.value; saveState(); renderView(); toast('Progress update: '+t.value); return;
+  }
+  if(t.dataset.role){
+    if(!isStaff()) return toast('Sirf staff role badal sakta hai','warn');
+    const id=t.dataset.role;
+    if(id===state.session) return;
+    state.roles[id]=t.value; saveState(); renderView();
+    toast(`${userName(id)} ab ${ROLE_LABEL[t.value]} hai`,'ok');
+    apiAdmin('role', id, t.value).catch(()=>toast('Role server par save nahi hua','err'));
+  }
+});
+document.addEventListener('keydown', e=>{
+  if(e.target && e.target.id==='chatInput' && e.key==='Enter'){ e.preventDefault(); sendChat(); }
+});
+function sendChat(){
+  const inp=$('#chatInput'); if(!inp) return;
+  const body=(inp.value||'').trim();
+  if(body.length<1) return;
+  state.chat.push({ id:uid('msg'), alias:anonAliasFor(state.session), body, createdAt:new Date().toISOString(), status:'visible', authorId:state.session });
+  if(SYNC.online && SYNC.me && SYNC.me.alias) state.chat[state.chat.length-1].alias = SYNC.me.alias;
+  saveState(); renderView();
+  const box=$('#chatBox'); if(box) box.scrollTop=box.scrollHeight;
+}
+
+/* search inputs */
+let searchTimer=null;
+document.addEventListener('input', e=>{
+  const t=e.target;
+  if(t.id==='noteSearch'){
+    route.notes.q=t.value;
+    clearTimeout(searchTimer);
+    searchTimer=setTimeout(()=>{ renderView(); const i=$('#noteSearch'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } },300);
+  }
+  if(t.id==='memberSearch'){
+    route.cls.q=t.value;
+    clearTimeout(searchTimer);
+    searchTimer=setTimeout(()=>{ renderView(); const i=$('#memberSearch'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } },300);
+  }
+});
+
+/* ============================ FORMS ============================ */
+function slotForm(existing, day){
+  if(!isStaff()) return toast('Sirf staff timetable badal sakta hai','warn');
+  const s = existing || { subjectId:SUBJECTS[0].id, start:'08:30', end:'09:25', room:'', isBreak:false };
+  openModal({
+    title: existing?'Class edit karein':'Class add karein', submitLabel: existing?'Save karein':'Add karein',
+    body:`
+      <div class="field"><label>Din</label>
+        <select id="sfDay">${[1,2,3,4,5,6,0].map(d=>`<option value="${d}" ${Number(day)===d?'selected':''}>${DAY_NAMES[d]}</option>`).join('')}</select></div>
+      <div class="field"><label>Kya add karna hai?</label>
+        <select id="sfSubject">
+          ${SUBJECTS.map(x=>`<option value="${x.id}" ${!s.isBreak&&s.subjectId===x.id?'selected':''}>${esc(x.name)} — ${esc(x.teacher)}</option>`).join('')}
+          <option value="__break" ${s.isBreak?'selected':''}>— Break (lunch / prayer) —</option>
+        </select></div>
+      <div class="field"><label>Kamra / Room</label><input id="sfRoom" value="${esc(s.room||'')}" placeholder="CF 09"></div>
+      <div class="f2">
+        <div class="field"><label>Shuru</label><input type="time" id="sfStart" value="${esc(s.start||'08:30')}"></div>
+        <div class="field"><label>Khatam</label><input type="time" id="sfEnd" value="${esc(s.end||'09:25')}"></div>
+      </div>
+      <div class="notice info" style="margin:0">${ic('info')}<div>Sirf time aur room — period numbers ki zaroorat nahi.</div></div>`,
+    onSubmit: ()=>{
+      const d=Number($('#sfDay').value);
+      const start=$('#sfStart').value, end=$('#sfEnd').value;
+      const subjectVal=$('#sfSubject').value;
+      if(!start) return toast('Start time likhein','warn');
+      const isBreak = subjectVal==='__break';
+      const data={ subjectId: isBreak?null:subjectVal, start, end:end||'',
+        room: isBreak?'':$('#sfRoom').value.trim(),
+        isBreak, label: isBreak?'Break / Lunch':''
+      };
+      if(existing){
+        const oldDay=Number(day);
+        if(oldDay!==d){ state.timetable[oldDay]=state.timetable[oldDay].filter(v=>v.id!==existing.id); state.timetable[d].push({...existing,...data}); }
+        else Object.assign(existing,data);
+      } else {
+        state.timetable[d].push({ id:uid('sl'), ...data });
+      }
+      saveState(); closeModal(); route.tt.day=d; route.v='timetable'; renderView();
+      toast(isBreak?'Break add ho gaya':'Class add ho gayi ✓');
+    }
+  });
+}
+
+function noteForm(){
+  const s = route.notes.subject!=='all'?route.notes.subject:SUBJECTS[0].id;
+  openModal({
+    title:'Notes upload karein', submitLabel:'Library mein daalein', wide:true,
+    body:`
+      <div class="f2">
+        <div class="field"><label>Subject</label>
+          <select id="nfSubject">${SUBJECTS.map(x=>`<option value="${x.id}" ${x.id===s?'selected':''}>${esc(x.short)}</option>`).join('')}</select></div>
+        <div class="field"><label>Kis qism ka material?</label>
+          <select id="nfType">${Object.entries(NOTE_TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+      </div>
+      <div class="field"><label>Title</label><input id="nfTitle" placeholder="e.g. Lecture 4: Sources of Law"></div>
+      <div class="f2">
+        <div class="field"><label>Lecture number (optional)</label><input type="number" id="nfLec" min="1" max="60" placeholder="4"></div>
+        <div class="field"><label>File (PDF/photo/doc) — optional</label><input type="file" id="nfFile" style="padding:9px"></div>
+      </div>
+      <div class="field"><label>Ya link daal dein (optional)</label><input id="nfUrl" placeholder="https://drive.google.com/…"></div>
+      <div class="field"><label>Chhota tafseel (optional)</label><textarea id="nfDesc" placeholder="Is mein kya kya hai? Kaun se topics?"></textarea></div>
+      ${isStaff()
+        ? `<div class="field"><label style="display:flex;gap:9px;align-items:center;font-size:14px;color:#2B3A50;font-weight:600;text-transform:none">
+             <input type="checkbox" id="nfVerify" checked style="width:auto"> Main ne check kar liya — <strong>Verified</strong> mark karein</label></div>`
+        : `<div class="notice info" style="margin:0">${ic('info')}<div>Aap ka note pehle <strong>"check nahi hua"</strong> dikhega. Staff check kar ke Verified karega — is se ghalat notes se bacha jata hai.</div></div>`}
+    `,
+    onSubmit: ()=>{
+      const title=($('#nfTitle').value||'').trim();
+      if(title.length<3) return toast('Title likhein','warn');
+      const fileEl=$('#nfFile'), file=fileEl.files[0], url=($('#nfUrl').value||'').trim();
+      const verified = isStaff() && $('#nfVerify') && $('#nfVerify').checked;
+      const create=(fileData,sizeTxt)=>{
+        state.notes.unshift({
+          id:uid('n'), subjectId:$('#nfSubject').value, title, type:$('#nfType').value,
+          lectureNo:Number($('#nfLec').value)||null,
+          fileName: file?file.name:(url||'link'),
+          fileData:fileData||'', size:sizeTxt||'', url,
+          description:($('#nfDesc').value||'').trim(),
+          uploadedBy:state.session, uploadedAt:new Date().toISOString(),
+          verified, verifiedBy: verified?state.session:null
+        });
+        saveState(); closeModal(); route.v='notes'; renderView(); toast('Note add ho gaya ✓');
+      };
+      if(file){
+        if(file.size>1.4*1024*1024){ create('',(file.size/1048576).toFixed(1)+' MB'); toast('Bari file: sirf record save hua (demo limit)','warn'); return; }
+        const fr=new FileReader();
+        fr.onload=()=>create(fr.result,(file.size/1024).toFixed(0)+' KB');
+        fr.readAsDataURL(file);
+      } else create('','');
+    }
+  });
+}
+function noteModal(n){
+  const fk=fileKind(n.fileName);
+  const isLink=/^https?:/.test(n.fileName||'');
+  openModal({
+    title:'Note ki tafseel', hideSubmit:true,
+    body:`
+      <div style="display:flex;gap:13px;align-items:flex-start">
+        <div class="ficon" style="background:${fk.color};width:46px;height:46px;font-size:12px">${fk.label}</div>
+        <div style="flex:1">
+          <h3 style="font-size:18px;margin-bottom:3px">${esc(n.title)}</h3>
+          <div class="help">${esc(subj(n.subjectId).name)} · ${NOTE_TYPES[n.type]||n.type}${n.lectureNo?' · Lecture '+n.lectureNo:''}</div>
+        </div>
+        ${n.verified?`<span class="badge ok">Verified</span>`:`<span class="badge warn">Check nahi hua</span>`}
+      </div>
+      ${n.description?`<div class="desc" style="background:#F8FAFD;border:1px solid var(--line2);border-radius:10px;padding:12px 14px">${esc(n.description)}</div>`:''}
+      <div style="display:grid;gap:6px;font-size:14px">
+        <div><span class="help">File:</span> ${esc(n.fileName||'—')}${n.size?' · '+esc(n.size):''}</div>
+        <div><span class="help">Kis ne diya:</span> ${esc(userName(n.uploadedBy))}</div>
+        <div><span class="help">Kab:</span> ${fmtDT(n.uploadedAt)}</div>
+        <div><span class="help">Status:</span> ${n.verified?'Staff ne check kar liya'+(n.verifiedBy?' ('+esc(userName(n.verifiedBy))+')':''):'Abhi check nahi hua'}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${n.fileData?`<a class="btn btn-primary" download="${esc(n.fileName)}" href="${n.fileData}">${ic('download')} File download</a>`:''}
+        ${isLink?`<a class="btn btn-primary" href="${esc(n.fileName)}" target="_blank" rel="noopener">${ic('link')} Link kholien</a>`:''}
+        ${(!n.fileData&&!isLink)?`<div class="notice info" style="margin:0">${ic('info')}<div>Is note ki sirf tafseel save hai (demo build). Asli file online version mein Supabase Storage par jayegi.</div></div>`:''}
+        ${isStaff()?`<button class="btn btn-soft" data-verify="${n.id}">${ic('check')} ${n.verified?'Verification hatayein':'Verify karein'}</button>`:''}
+      </div>`
+  });
+}
+
+function taskForm(existing){
+  const t = existing || { subjectId:SUBJECTS[0].id, title:'', instructions:'', format:'', teacherNote:'', deadline:isoStamp(7) };
+  openModal({
+    title: existing?'Assignment edit karein':'Naya assignment', submitLabel: existing?'Save karein':'Add karein', wide:true,
+    body:`
+      <div class="f2">
+        <div class="field"><label>Subject</label>
+          <select id="tfSubject">${SUBJECTS.map(x=>`<option value="${x.id}" ${x.id===t.subjectId?'selected':''}>${esc(x.short)}</option>`).join('')}</select></div>
+        <div class="field"><label>Deadline (tarikh + waqt)</label><input type="datetime-local" id="tfDeadline" value="${dtLocal(t.deadline)}"></div>
+      </div>
+      <div class="field"><label>Assignment ka naam</label><input id="tfTitle" value="${esc(t.title)}" placeholder="e.g. ICT Report — Computer Hardware"></div>
+      <div class="field"><label>Kya karna hai (poori hidayat)</label><textarea id="tfInst" placeholder="Kitne pages, kaun se topics, kya include karna hai…">${esc(t.instructions)}</textarea></div>
+      <div class="f2">
+        <div class="field"><label>Jama karne ka tariqa</label><input id="tfFormat" value="${esc(t.format)}" placeholder="PDF, 5 pages, handwritten…"></div>
+        <div class="field"><label>Teacher ki hidayat (optional)</label><input id="tfTeacher" value="${esc(t.teacherNote||'')}"></div>
+      </div>`,
+    onSubmit: ()=>{
+      const title=($('#tfTitle').value||'').trim(), inst=($('#tfInst').value||'').trim(), dl=$('#tfDeadline').value;
+      if(title.length<3||inst.length<5||!dl) return toast('Naam, hidayat aur deadline zaroori hain','warn');
+      const data={ subjectId:$('#tfSubject').value, title, instructions:inst, format:$('#tfFormat').value.trim(),
+        teacherNote:$('#tfTeacher').value.trim(), deadline:new Date(dl).toISOString() };
+      if(existing) Object.assign(existing,data);
+      else state.tasks.push({ id:uid('t'), createdBy:state.session, createdAt:new Date().toISOString(), ...data });
+      saveState(); closeModal(); route.v='tasks'; route.tasks.tab='assignments'; renderView();
+      toast(existing?'Assignment update ho gaya':'Assignment add ho gaya ✓');
+    }
+  });
+}
+function quizForm(existing){
+  const q = existing || { subjectId:SUBJECTS[0].id, title:'', topics:'', lectures:'', confirmed:false, date:isoStamp(7) };
+  openModal({
+    title: existing?'Quiz edit karein':'Naya quiz', submitLabel: existing?'Save karein':'Add karein',
+    body:`
+      <div class="f2">
+        <div class="field"><label>Subject</label>
+          <select id="qfSubject">${SUBJECTS.map(x=>`<option value="${x.id}" ${x.id===q.subjectId?'selected':''}>${esc(x.short)}</option>`).join('')}</select></div>
+        <div class="field"><label>Quiz kab?</label><input type="datetime-local" id="qfDate" value="${dtLocal(q.date)}"></div>
+      </div>
+      <div class="field"><label>Quiz ka naam</label><input id="qfTitle" value="${esc(q.title)}" placeholder="e.g. Pakistan Studies Quiz 1"></div>
+      <div class="field"><label>Topics</label><textarea id="qfTopics" placeholder="Kaun se topics aayenge?">${esc(q.topics)}</textarea></div>
+      <div class="field"><label>Kaun se lectures?</label><input id="qfLects" value="${esc(q.lectures)}" placeholder="Lecture 1–3"></div>
+      <div class="field"><label style="display:flex;gap:9px;align-items:center;font-size:14px;color:#2B3A50;font-weight:600;text-transform:none">
+        <input type="checkbox" id="qfConf" ${q.confirmed?'checked':''} style="width:auto"> Teacher ne confirm kiya hai</label></div>`,
+    onSubmit: ()=>{
+      const title=($('#qfTitle').value||'').trim(), d=$('#qfDate').value;
+      if(title.length<3||!d) return toast('Naam aur date zaroori hain','warn');
+      const data={ subjectId:$('#qfSubject').value, date:new Date(d).toISOString(), title,
+        topics:$('#qfTopics').value.trim(), lectures:$('#qfLects').value.trim(), confirmed:$('#qfConf').checked };
+      if(existing) Object.assign(existing,data);
+      else state.quizzes.push({ id:uid('q'), createdBy:state.session, createdAt:new Date().toISOString(), ...data });
+      saveState(); closeModal(); route.v='tasks'; route.tasks.tab='quizzes'; renderView();
+      toast(existing?'Quiz update ho gaya':'Quiz add ho gaya ✓');
+    }
+  });
+}
+function newsForm(existing){
+  const n = existing || { title:'', body:'', category:'general', verified:true, pinned:false };
+  openModal({
+    title: existing?'News edit karein':'Nayi news', submitLabel: existing?'Save karein':'Publish karein', wide:true,
+    body:`
+      <div class="field"><label>Heading</label><input id="nwfTitle" value="${esc(n.title)}" placeholder="Chhoti aur saaf heading"></div>
+      <div class="f2">
+        <div class="field"><label>Qism</label>
+          <select id="nwfCat">${Object.entries(NEWS_CATS).map(([k,v])=>`<option value="${k}" ${n.category===k?'selected':''}>${v}</option>`).join('')}</select></div>
+        <div class="field"><label>Confirm?</label>
+          <select id="nwfConf">
+            <option value="1" ${n.verified?'selected':''}>Haan — pakki information</option>
+            <option value="0" ${n.verified?'':'selected'}>Nahi — sirf afwaah / check karna baqi</option>
+          </select></div>
+      </div>
+      <div class="field"><label>Tafseel</label><textarea id="nwfBody" placeholder="Poori baat likhein: kya hua, kab, kis ko kya karna hai." style="min-height:120px">${esc(n.body)}</textarea></div>
+      <div class="field"><label style="display:flex;gap:9px;align-items:center;font-size:14px;color:#2B3A50;font-weight:600;text-transform:none">
+        <input type="checkbox" id="nwfPin" ${n.pinned?'checked':''} style="width:auto"> Sab se upar pin karein</label></div>`,
+    onSubmit: ()=>{
+      const title=($('#nwfTitle').value||'').trim(), body=($('#nwfBody').value||'').trim();
+      if(title.length<3||body.length<5) return toast('Heading aur tafseel likhein','warn');
+      const data={ title, body, category:$('#nwfCat').value, verified:$('#nwfConf').value==='1', pinned:$('#nwfPin').checked };
+      if(existing) Object.assign(existing,data);
+      else state.news.unshift({ id:uid('nw'), authorId:state.session, createdAt:new Date().toISOString(), ...data });
+      saveState(); closeModal(); route.v='news'; renderView();
+      toast(existing?'News update ho gayi':'News publish ho gayi ✓');
+    }
+  });
+}
+function eventForm(){
+  openModal({
+    title:'Calendar event add karein', submitLabel:'Add karein',
+    body:`
+      <div class="field"><label>Kya hai?</label><input id="efTitle" placeholder="e.g. Group 2 presentation — Psychology"></div>
+      <div class="f2">
+        <div class="field"><label>Tarikh</label><input type="date" id="efDate" value="${isoDay(7)}"></div>
+        <div class="field"><label>Qism</label>
+          <select id="efType"><option value="presentation">Presentation</option><option value="exam">Exam</option><option value="event">Doosra event</option></select></div>
+      </div>
+      <div class="field"><label>Subject (optional)</label>
+        <select id="efSubject"><option value="">Koi nahi</option>${SUBJECTS.map(s=>`<option value="${s.id}">${esc(s.short)}</option>`).join('')}</select></div>
+      <div class="field"><label>Tafseel (optional)</label><input id="efNote" placeholder="Group members, kamra, waqt…"></div>`,
+    onSubmit: ()=>{
+      const title=($('#efTitle').value||'').trim(), date=$('#efDate').value;
+      if(title.length<3||!date) return toast('Naam aur tarikh zaroori hai','warn');
+      state.events.push({ id:uid('e'), title, date, type:$('#efType').value, subjectId:$('#efSubject').value||null,
+        note:$('#efNote').value.trim(), createdBy:state.session });
+      saveState(); closeModal(); route.v='calendar'; renderView(); toast('Event add ho gaya ✓');
+    }
+  });
+}
+function memberForm(){
+  openModal({
+    title:'Naya member add karein', submitLabel:'Add karein',
+    body:`
+      <div class="field"><label>Poora naam</label><input id="mfName" placeholder="e.g. Muhammad Ali"></div>
+      <div class="field"><label>Roll number</label><input type="number" id="mfRoll" placeholder="51"></div>
+      <div class="notice info" style="margin:0">${ic('info')}<div>Member add hone ke baad woh apna password khud banaye ga (pehli dafa login par).</div></div>`,
+    onSubmit: ()=>{
+      const name=($('#mfName').value||'').trim();
+      if(name.length<3) return toast('Naam likhein','warn');
+      const roll=Number($('#mfRoll').value)||null;
+      if(allUsers().some(u=>u.name.toLowerCase()===name.toLowerCase())) return toast('Ye naam pehle se list mein hai','warn');
+      const newId='u-'+slugify(name)+'-'+Math.random().toString(36).slice(2,5);
+      state.addedUsers.push({ id:newId, name, roll, kind:'student' });
+      const pw = genPassword();
+      setPassword(newId, pw);
+      saveState(); closeModal(); route.v='class'; renderView();
+      toast(`${name} add ho gaya — password: ${pw}`,'ok');
+      apiAdmin('add', newId, name, { roll: roll==null?'':String(roll), kind:'student', role:'student', pw })
+        .catch(()=>toast('Member server par save nahi hua — internet check karein','err'));
+    }
+  });
+}
+function changePassForm(){
+  openModal({
+    title:'Password badlein', submitLabel:'Save karein',
+    body:`
+      <div class="field"><label>Purana password</label><input type="password" id="cpOld" placeholder="••••••"></div>
+      <div class="field"><label>Naya password (kam az kam 6 characters)</label><input type="password" id="cpNew" placeholder="••••••"></div>
+      <div class="field"><label>Naya password dobara</label><input type="password" id="cpNew2" placeholder="••••••"></div>`,
+    onSubmit: ()=>{
+      const oldP=$('#cpOld').value, n1=$('#cpNew').value, n2=$('#cpNew2').value;
+      if(!localPassOk(state.session, oldP)) return toast('Purana password ghalat hai','err');
+      if(n1.length<6) return toast('Naya password kam az kam 6 characters','warn');
+      if(n1!==n2) return toast('Dono naye password ek jaise nahi','warn');
+      const me = state.session;
+      setPassword(me,n1); closeModal();
+      apiAdmin('password', me, n1, { old: oldP })
+        .then(()=>toast('Password badal gaya ✓ Har device par naya password chalega'))
+        .catch(err=>{
+          const m = String(err && err.message || err);
+          toast(m==='bad_old' ? 'Purana password server par match nahi hua' : 'Password server par save nahi hua — internet check karein', m==='bad_old'?'err':'warn');
+        });
+    }
+  });
+}
+function feedbackForm(){
+  openModal({
+    title:'Anonymous feedback', submitLabel:'Bhej dein',
+    body:`
+      <div class="field"><label>Kis baare mein?</label>
+        <select id="fbCat">
+          <option>Teaching</option><option>Class management</option><option>Padhaai ki mushkil</option>
+          <option>Suggestions</option><option>Doosri baat</option>
+        </select></div>
+      <div class="field"><label>Aap ki baat</label>
+        <textarea id="fbBody" placeholder="Sach aur tameez se likhein. Naam kabhi save nahi hoga." style="min-height:120px"></textarea></div>
+      <div class="notice warn" style="margin:0">${ic('shield')}<div>CR aur Super Admin ise dekh kar publish karte hain. Kisi ki zaati tanqeed ya badtameezi accept nahi hogi.</div></div>`,
+    onSubmit: ()=>{
+      const body=($('#fbBody').value||'').trim();
+      if(body.length<10) return toast('Thora tafseel se likhein','warn');
+      state.feedback.unshift({ id:uid('fb'), category:$('#fbCat').value, body, createdAt:new Date().toISOString(), status:'pending' });
+      saveState(); closeModal(); renderView(); toast('Feedback bhej diya — shukriya');
+    }
+  });
+}
+function openLogout(){
+  openModal({
+    title:'Sign out?', hideSubmit:true,
+    body:`<div class="notice info" style="margin:0">${ic('lock')}<div>Aap ka data isi device par mehfooz rahega. Dobara login ke liye apna password chahiye hoga.</div></div>`,
+  });
+  const f=$('#modal .modal-f');
+  f.innerHTML=`<button class="btn btn-ghost" data-close="1">Nahi</button><button class="btn btn-primary" id="outYes">${ic('logout')} Haan, sign out</button>`;
+  $$('#modal [data-close]').forEach(b=>b.onclick=closeModal);
+  $('#outYes').onclick=()=>{ closeModal(); logout(); };
+}
+
+/* backup */
+function doExport(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`lexhub-backup-${todayStr()}.json`;
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('Backup download ho gaya ✓');
+}
+function doImport(){
+  const inp=$('#importFile'); if(!inp) return;
+  inp.value=''; inp.click();
+  inp.onchange=()=>{
+    const f=inp.files[0]; if(!f) return;
+    const fr=new FileReader();
+    fr.onload=()=>{
+      try{
+        const data=JSON.parse(fr.result);
+        if(!data||data.v!==2) throw new Error('bad');
+        data.session=state.session;
+        state=data; normalise(); saveState(); renderView();
+        toast('Backup lag gaya ✓');
+      }catch(e){ toast('Ye LEXHUB ka sahi backup nahi hai','err'); }
+    };
+    fr.readAsText(f);
+  };
+}
+function printPage(){ try{ window.print(); }catch(e){} }
+
+function presentationForm(existing){
+  const p = existing || { title:'', subjectId:SUBJECTS[0].id, date:isoDay(7), groupName:'', leaderId:'', members:[], deadline:'', material:'', notes:'', status:'Planned' };
+  const students = allStudents();
+  openModal({
+    title: existing?'Presentation edit karein':'Nayi presentation', submitLabel: existing?'Save karein':'Add karein', wide:true,
+    body:`
+      <div class="field"><label>Topic / Title</label><input id="pfTitle" value="${esc(p.title)}" placeholder="e.g. Learning theories — group presentation"></div>
+      <div class="f2">
+        <div class="field"><label>Subject</label>
+          <select id="pfSubject">${SUBJECTS.map(x=>`<option value="${x.id}" ${x.id===p.subjectId?'selected':''}>${esc(x.short)}</option>`).join('')}</select></div>
+        <div class="field"><label>Group</label><input id="pfGroup" value="${esc(p.groupName||'')}" placeholder="e.g. Group 2"></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label>Presentation ki tarikh</label><input type="date" id="pfDate" value="${esc(p.date||isoDay(7))}"></div>
+        <div class="field"><label>Material submit karne ki deadline</label><input type="date" id="pfDeadline" value="${esc(p.deadline||'')}"></div>
+      </div>
+      <div class="field"><label>Group leader</label>
+        <select id="pfLeader"><option value="">— koi nahi —</option>
+          ${students.map(u=>`<option value="${u.id}" ${p.leaderId===u.id?'selected':''}>${esc(u.name)}${u.roll?' (Roll '+u.roll+')':''}</option>`).join('')}</select></div>
+      <div class="field"><label>Group members</label>
+        <div class="member-pick">
+          ${students.map(u=>`<label><input type="checkbox" class="pfMember" value="${u.id}" ${(p.members||[]).includes(u.id)?'checked':''}> ${esc(u.name)}${u.roll?' · Roll '+u.roll:''}</label>`).join('')}
+        </div></div>
+      <div class="f2">
+        <div class="field"><label>Progress</label>
+          <select id="pfStatus">${PRES_STATUS.map(x=>`<option value="${x}" ${p.status===x?'selected':''}>${x}</option>`).join('')}</select></div>
+        <div class="field"><label>Material link (optional)</label><input id="pfMaterial" value="${esc(p.material||'')}" placeholder="https://drive.google.com/…"></div>
+      </div>
+      <div class="field"><label>Notes (optional)</label><textarea id="pfNotes" placeholder="Kaun kya part cover karega…">${esc(p.notes||'')}</textarea></div>`,
+    onSubmit: ()=>{
+      const title=($('#pfTitle').value||'').trim(), date=$('#pfDate').value;
+      if(title.length<3||!date) return toast('Topic aur tarikh zaroori hai','warn');
+      const members=[...document.querySelectorAll('.pfMember:checked')].map(x=>x.value);
+      const data={ title, subjectId:$('#pfSubject').value, groupName:$('#pfGroup').value.trim(), date,
+        leaderId:$('#pfLeader').value||'', members,
+        deadline:$('#pfDeadline').value||'', material:$('#pfMaterial').value.trim(),
+        notes:$('#pfNotes').value.trim(), status:$('#pfStatus').value };
+      if(existing) Object.assign(existing, data);
+      else state.presentations.push({ id:uid('pres'), createdBy:state.session, createdAt:new Date().toISOString(), ...data });
+      saveState(); closeModal(); route.v='presentations'; renderView();
+      toast(existing?'Presentation update ho gayi ✓':'Presentation add ho gayi ✓');
+    }
+  });
+}
+
+/* ============================ PRINT SHEETS ============================ */
+function printTimetable(){
+  const days=[1,2,3,4,5,6];
+  const body = days.map(d=>{
+    const list = timetableFor(d).filter(x=>!x.isBreak);
+    const cell = list.length ? list.map(x=>{
+      const sb = subj(x.subjectId);
+      return `<div style="margin-bottom:7px">
+        <div style="font-weight:700">${fmtTime(x.start)} – ${fmtTime(x.end)}</div>
+        <div>${esc(sb.name)}</div>
+        <div style="color:#555;font-size:10.5px">${esc(sb.code)} · ${esc(x.room||'')} · ${esc(sb.teacher)}</div>
+      </div>`;
+    }).join('') : '<span style="color:#999">Koi class nahi</span>';
+    return `<tr>
+      <td style="font-weight:700;vertical-align:top;white-space:nowrap;padding:8px;border:1px solid #bbb">${DAY_NAMES[d]}</td>
+      <td style="padding:8px;border:1px solid #bbb">${cell}</td>
+    </tr>`;
+  }).join('');
+  printHTML(`
+    <div style="text-align:center;margin-bottom:14px">
+      <h1 style="font-family:Georgia,serif;margin:0;font-size:24px">LEXHUB — LLB-1 Timetable</h1>
+      <div style="font-size:12px;color:#555">STMU · printed ${fmtDate(new Date())} · Lunch / Prayer Break ${fmtTime(BREAK_PERIOD.start)}–${fmtTime(BREAK_PERIOD.end)}</div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px">
+      <thead><tr style="background:#0B2545;color:#fff">
+        <th style="padding:8px;border:1px solid #999;text-align:left;width:110px">Day</th>
+        <th style="padding:8px;border:1px solid #999;text-align:left">Classes</th>
+      </tr></thead>
+      <tbody>${body}</tbody>
+    </table>
+    <div style="font-size:10px;color:#666;margin-top:10px">Rooms: CF 07 · CF 09 · CF 11 · CS-06 · Computer Lab (General). Koi tabdeeli ho to LEXHUB → Timetable se update karein.</div>`);
+}
+
+function printPasswords(){
+  const list = allUsers();
+  const slips = list.map(u=>{
+    const r = u.kind==='teacher' ? 'Teacher' : (state.roles[u.id]||'student');
+    return `<div style="border:1px dashed #999;border-radius:8px;padding:10px 12px;break-inside:avoid">
+      <div style="font-size:10px;letter-spacing:.14em;color:#0B2545;font-weight:700">LEXHUB · LLB-1</div>
+      <div style="font-size:14px;font-weight:700;margin-top:3px">${esc(u.name)}</div>
+      <div style="font-size:10.5px;color:#555">${ROLE_LABEL[r]||'Student'}${u.roll?' · Roll '+u.roll:''}</div>
+      <div style="font-family:monospace;font-size:16px;font-weight:700;letter-spacing:.06em;margin-top:6px;background:#F1F5FA;border-radius:6px;padding:5px 8px;text-align:center">${esc(passwordOf(u.id))}</div>
+      <div style="font-size:9px;color:#777;margin-top:5px">Ye password kisi ko na dein.</div>
+    </div>`;
+  }).join('');
+  printHTML(`
+    <div style="text-align:center;margin-bottom:12px">
+      <h1 style="font-family:Georgia,serif;margin:0;font-size:22px">LEXHUB — Class Passwords</h1>
+      <div style="font-size:11px;color:#555">LLB 1st Semester, STMU · ${list.length} members · printed ${fmtDate(new Date())}</div>
+      <div style="font-size:10px;color:#a33;margin-top:4px">Sirf staff ke liye — har slip apne bande ko dein.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${slips}</div>`);
+}
+
+/* ============================ BOOT ============================ */
+function boot(){
+  loadState();
+  renderRoster();
+  $('#loginSearch').addEventListener('input', e=>renderRoster(e.target.value));
+  $('#loginRoster').addEventListener('click', e=>{
+    const item=e.target.closest('[data-pick]');
+    if(item) showStepPass(item.dataset.pick);
+  });
+  $('#burger').onclick=()=>{ $('#sidebar').classList.add('open'); $('#scrim').classList.add('on'); };
+  $('#scrim').onclick=()=>{ $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('on'); };
+
+  enterAppOrLogin();
+  (async ()=>{
+    const res = await tryResumeSession();
+    if(res === 'ok' || (res === 'net' && state.session)) enterAppOrLogin();
+    else if(res === 'expired'){ state.session = null; enterAppOrLogin(); }
+    if(!state.session) refreshRosterFromServer().then(()=>renderRoster($('#loginSearch').value||''));
+  })();
+}
+function enterAppOrLogin(){
+  const u = state.session ? userById(state.session) : null;
+  if(u && u.name!=='Unknown user' && allUsers().some(x=>x.id===u.id) && hasPassword(u.id)){
+    $('#login').style.display='none';
+    $('#app').style.display='block';
+    route.v='home';
+    route.tt.day=new Date().getDay();
+    route.cal={ y:new Date().getFullYear(), m:new Date().getMonth() };
+    renderView();
+    netBadge();
+  } else {
+    state.session=null;
+    $('#app').style.display='none';
+    $('#login').style.display='grid';
+    netBadge();
+  }
+}
+boot();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72836c98ed45889',t:'MTc5ODcwODg4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72836c98ed45889',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
