@@ -306,10 +306,15 @@ tbody tr:hover{background:#FAFBFD}
 }
 @media(max-width:520px){.chip-user .nm{display:none}.tile .v{font-size:26px}}
 /* attendance grid */
-.att-cell{width:42px;height:36px;border-radius:9px;border:1.5px solid var(--line);background:#fff;display:inline-grid;place-items:center;color:#B9C6D6;transition:.12s;font-size:14px;font-weight:800}
-.att-cell.on{background:var(--okbg);border-color:#8FCDB4;color:var(--ok)}
-.att-cell:hover{border-color:var(--navy4);transform:translateY(-1px)}
-.att-cell svg{width:15px;height:15px}
+.att-cell{width:46px;height:42px;border:0;background:transparent;display:inline-grid;place-items:center;transition:.12s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.att-cell i{display:block;width:26px;height:26px;border-radius:50%;border:2px solid #C3D0E1;background:#fff;transition:.14s ease}
+.att-cell:hover i{border-color:var(--navy4);transform:scale(1.08)}
+.att-cell:active i{transform:scale(.94)}
+.att-cell.on i{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 4px rgba(24,122,86,.15)}
+.att-cell.on:hover i{box-shadow:0 0 0 5px rgba(24,122,86,.2)}
+.att-legend{display:inline-flex;align-items:center;gap:6px}
+.att-legend i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #C3D0E1;background:#fff;vertical-align:-3px}
+.att-legend.on i{background:var(--ok);border-color:var(--ok)}
 .att-hint{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px;background:#F8FAFD;border-top:1px solid var(--line2);font-size:13.5px;color:var(--muted)}
 /* chat */
 .chat-box{max-height:56vh;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#FAFBFD}
@@ -2049,6 +2054,14 @@ function vPresentations(){
 }
 
 /* --------------------------- ATTENDANCE --------------------------- */
+function attHintHTML(session){
+  const c = sessionCounts(session);
+  return `<span class="att-legend on"><i></i></span> green circle = present
+    <span style="width:8px"></span>
+    <span class="att-legend"><i></i></span> khaali circle = absent
+    · ginti: <strong>${c.present}</strong> present / <strong>${c.total}</strong> total
+    ${session.updatedAt?` · last save: ${relTime(session.updatedAt)}`:''}`;
+}
 function attGrid(session, slot){
   const students = allStudents();
   const ranges = periodRanges(session.start || slot.start, session.end || slot.end, session.periods);
@@ -2072,7 +2085,7 @@ function attGrid(session, slot){
             return `<tr>
               <td class="mono" style="color:var(--muted)">${u.roll??'—'}</td>
               <td style="font-weight:500">${esc(u.name)}${isMe(u.id)?' <span class="badge grey">aap</span>':''}</td>
-              ${rec.map((v,i)=>`<td style="text-align:center"><button class="att-cell ${v?'on':''}" data-att-mark="${u.id}|${i}" title="${esc(u.name)} · ${ranges[i]}">${v?ic('check'):''}</button></td>`).join('')}
+              ${rec.map((v,i)=>`<td style="text-align:center"><button class="att-cell ${v?'on':''}" data-att-mark="${u.id}|${i}" aria-pressed="${v?'true':'false'}" aria-label="${esc(u.name)} · ${ranges[i]} · ${v?'present':'absent'}" title="${esc(u.name)} · ${ranges[i]}"><i></i></button></td>`).join('')}
             </tr>`;
           }).join('')}
         </tbody>
@@ -2080,8 +2093,7 @@ function attGrid(session, slot){
     </div>
     <div class="att-hint">
       ${ic('info')}
-      <span>Green = present · khaali = absent. Neeche wali ginti: <strong>${counts.present}</strong> present / <strong>${counts.total}</strong> total.
-      ${session.updatedAt?`Last save: ${relTime(session.updatedAt)}`:''}</span>
+      <span id="attCount">${attHintHTML(session)}</span>
     </div>
   </div>`;
 }
@@ -2243,12 +2255,16 @@ function renderShell(){
   $('#tbDate').textContent = `${DAY_NAMES[new Date().getDay()]}, ${fmtDate(new Date())}`;
 }
 function renderView(){
+  const y = window.scrollY || window.pageYOffset || 0;
+  const saved = $$('#view .tbl-wrap').map(e=>e.scrollTop);
   const fn = { home:vHome, timetable:vTimetable, notes:vNotes, tasks:vTasks, presentations:vPresentations,
     attendance:vAttendance, news:vNews, calendar:vCalendar, chat:vChat, class:vClass }[route.v] || vHome;
   $('#view').innerHTML = fn();
   renderShell();
   if(route.v==='chat'){ const box=$('#chatBox'); if(box) box.scrollTop = box.scrollHeight; }
-  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){}
+  // jahan tak scroll tha, wahin raho (sirf page badalne par upar jata hai)
+  $$('#view .tbl-wrap').forEach((e,i)=>{ if(saved[i]) e.scrollTop = saved[i]; });
+  try{ if(y) window.scrollTo(0, y); }catch(e){}
 }
 function attendanceLeftToday(){
   const d = todayStr();
@@ -2260,6 +2276,7 @@ function go(v){
   $('#sidebar').classList.remove('open');
   $('#scrim').classList.remove('on');
   renderView();
+  try{ window.scrollTo(0,0); }catch(e){}
 }
 
 /* ============================ LOGIN ============================ */
@@ -2554,7 +2571,13 @@ document.addEventListener('click', e=>{
     rec[Number(idx)] = rec[Number(idx)] ? 0 : 1;
     ses.records[uid] = rec;
     ses.updatedAt = new Date().toISOString(); ses.updatedBy = state.session;
-    saveState(); renderView(); return;
+    saveState();
+    // sirf yehi circle update karo — page/table ka scroll hilta hi nahi
+    el.classList.toggle('on', !!rec[Number(idx)]);
+    el.setAttribute('aria-pressed', rec[Number(idx)] ? 'true' : 'false');
+    const cnt = document.getElementById('attCount');
+    if(cnt) cnt.innerHTML = attHintHTML(ses);
+    return;
   }
   if((el=pick('data-att-all'))){
     if(!isStaff()) return;
@@ -3155,4 +3178,5 @@ function enterAppOrLogin(){
   }
 }
 boot();
-</script></body></html>
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body></html>
